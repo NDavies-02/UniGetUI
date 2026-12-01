@@ -4,9 +4,9 @@
         <!-- IF BUILD FAILS DUE TO MISSING Microsoft.Management.Deployment NAMESPACE,
             TOGGLE THE LAST NUMBER OF THE LINE BELOW 1 UNIT UP OR DOWN, AND REBUILD-->
 
-        <SdkVersion>10.0.103</SdkVersion>
-        <Authors>Devolutions Inc. and the contributors</Authors>
-        <PublisherName>Devolutions Inc.</PublisherName>
+        <SdkVersion>10.0.404</SdkVersion>
+        <Authors>Nathan Davies</Authors>
+        <PublisherName>Nathan Davies</PublisherName>
         <Nullable>enable</Nullable>
     </PropertyGroup>
 
