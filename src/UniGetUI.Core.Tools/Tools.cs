@@ -509,7 +509,7 @@ namespace UniGetUI.Core.Tools
                 {
                     StartInfo = new ProcessStartInfo
                     {
-                        FileName = CoreData.ElevatorPath,
+                        FileName = CoreData.GSudoPath,
                         Arguments = "cache on --pid " + Environment.ProcessId + " -d 1",
                         UseShellExecute = false,
                         RedirectStandardOutput = true,
@@ -543,6 +543,14 @@ namespace UniGetUI.Core.Tools
                 return;
             }
 
+            if (string.IsNullOrWhiteSpace(CoreData.GSudoPath))
+            {
+                Logger.Warn(
+                    "GSudo was not found, so the administrator rights cache cannot be reset."
+                );
+                return;
+            }
+
             Logger.Info(
                 "Resetting administrator rights cache for process id " + Environment.ProcessId
             );
@@ -550,7 +558,7 @@ namespace UniGetUI.Core.Tools
             {
                 StartInfo = new ProcessStartInfo
                 {
-                    FileName = CoreData.ElevatorPath,
+                    FileName = CoreData.GSudoPath,
                     Arguments = "cache off --pid " + Environment.ProcessId,
                     UseShellExecute = false,
                     RedirectStandardOutput = true,

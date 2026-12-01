@@ -111,42 +111,27 @@ namespace UniGetUI
             {
                 if (Settings.Get(Settings.K.ProhibitElevation))
                 {
-                    Logger.Warn(
-                        "UniGetUI Elevator has been disabled since elevation is prohibited!"
-                    );
+                    Logger.Warn("Elevation has been disabled since it is prohibited!");
                 }
 
-                if (SecureSettings.Get(SecureSettings.K.ForceUserGSudo))
+                var result = await CoreTools.WhichAsync("gsudo.exe");
+                if (result.Item1)
                 {
-                    var res = await CoreTools.WhichAsync("gsudo.exe");
-                    if (res.Item1)
-                    {
-                        CoreData.ElevatorPath = res.Item2;
-                        Logger.Warn(
-                            $"Using user GSudo (forced by user) at {CoreData.ElevatorPath}"
-                        );
-                        return;
-                    }
+                    CoreData.GSudoPath = result.Item2;
+                    string source = SecureSettings.Get(SecureSettings.K.ForceUserGSudo)
+                        ? "user-forced"
+                        : "installed";
+                    Logger.Info($"Using {source} GSudo at {CoreData.GSudoPath}");
+                    return;
                 }
 
-#if DEBUG
                 Logger.Warn(
-                    $"Using bundled GSudo at {CoreData.ElevatorPath} since UniGetUI Elevator is not available!"
+                    "GSudo was not found. Elevated operations will fail unless UniGetUI is running as administrator."
                 );
-                CoreData.ElevatorPath = (await CoreTools.WhichAsync("gsudo.exe")).Item2;
-#else
-                CoreData.ElevatorPath = Path.Join(
-                    CoreData.UniGetUIExecutableDirectory,
-                    "Assets",
-                    "Utilities",
-                    "UniGetUI Elevator.exe"
-                );
-                Logger.Debug($"Using built-in UniGetUI Elevator at {CoreData.ElevatorPath}");
-#endif
             }
             catch (Exception ex)
             {
-                Logger.Error("Elevator/GSudo failed to be loaded!");
+                Logger.Error("GSudo failed to be loaded!");
                 Logger.Error(ex);
             }
         }

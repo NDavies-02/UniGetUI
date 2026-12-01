@@ -46,9 +46,7 @@ namespace UniGetUI.PackageEngine.Classes.Manager.Providers
                 && Output.Last() == "Error: The operation was canceled by the user."
             )
             {
-                Logger.Warn(
-                    "Elevator [or GSudo] UAC prompt was canceled, not showing error message..."
-                );
+                Logger.Warn("GSudo UAC prompt was canceled, not showing error message...");
                 return OperationVeredict.Canceled;
             }
             return _getAddSourceOperationVeredict(source, ReturnCode, Output);
@@ -66,9 +64,7 @@ namespace UniGetUI.PackageEngine.Classes.Manager.Providers
                 && Output.Last() == "Error: The operation was canceled by the user."
             )
             {
-                Logger.Warn(
-                    "Elevator [or GSudo] UAC prompt was canceled, not showing error message..."
-                );
+                Logger.Warn("GSudo UAC prompt was canceled, not showing error message...");
                 return OperationVeredict.Canceled;
             }
             return _getRemoveSourceOperationVeredict(source, ReturnCode, Output);

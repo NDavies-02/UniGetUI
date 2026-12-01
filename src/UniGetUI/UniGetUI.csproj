@@ -24,14 +24,6 @@
         <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     </PropertyGroup>
 
-    <PropertyGroup>
-        <ElevatorPackageArchitecture Condition="'$(Platform)' == 'arm64'">arm64</ElevatorPackageArchitecture>
-        <ElevatorPackageArchitecture Condition="'$(ElevatorPackageArchitecture)' == ''">x64</ElevatorPackageArchitecture>
-        <ElevatorPackageNativePath>$(PkgDevolutions_UniGetUI_Elevator)\runtimes\win-$(ElevatorPackageArchitecture)\native</ElevatorPackageNativePath>
-        <ElevatorPackageExePath>$(ElevatorPackageNativePath)\UniGetUI Elevator.exe</ElevatorPackageExePath>
-        <ElevatorPackageDllPath>$(ElevatorPackageNativePath)\getfilesiginforedist.dll</ElevatorPackageDllPath>
-    </PropertyGroup>
-
     <Target Name="GenerateBuildInfo" BeforeTargets="BeforeBuild">
         <ItemGroup>
             <Compile Include="**/*$(DefaultLanguageSourceExtension)" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder);$(BaseIntermediateOutputPath)**;$(BaseOutputPath)**;@(Compile)" />
@@ -44,11 +36,6 @@
 
     <Target Name="PostPublishGenerateIntegrityTree" AfterTargets="Publish">
         <Exec Command="pwsh -NoProfile -File ../../scripts/generate-integrity-tree.ps1 -Path $(PublishDir) -MinOutput" Condition="'$(PublishDir)' != '' and Exists('$(PublishDir)')" />
-    </Target>
-
-    <Target Name="EnsureBundledElevatorFromNuGet" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
-        <Error Condition="!Exists('$(ElevatorPackageExePath)')" Text="NuGet elevator executable not found at '$(ElevatorPackageExePath)'. Ensure package restore has completed for Devolutions.UniGetUI.Elevator." />
-        <Error Condition="!Exists('$(ElevatorPackageDllPath)')" Text="NuGet elevator dependency DLL not found at '$(ElevatorPackageDllPath)'. Ensure package restore has completed for Devolutions.UniGetUI.Elevator." />
     </Target>
 
     <ItemGroup>
@@ -115,7 +102,6 @@
         <PackageReference Include="YamlDotNet" Version="16.3.0" />
         <PackageReference Include="IdentityModel.OidcClient" Version="6.0.0" />
         <PackageReference Include="Octokit" Version="14.0.0" />
-        <PackageReference Include="Devolutions.UniGetUI.Elevator" Version="2.6.1.3" GeneratePathProperty="true" ExcludeAssets="build;buildTransitive" />
 
         <Manifest Include="$(ApplicationManifest)" />
     </ItemGroup>
@@ -314,18 +300,6 @@
     <ItemGroup>
         <Content Update="Assets\Symbols\Font\fonts\UniGetUI-Symbols.ttf">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-        </Content>
-        <Content Include="$(ElevatorPackageExePath)" Link="Assets\Utilities\UniGetUI Elevator.exe" Condition="Exists('$(ElevatorPackageExePath)')">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-            <Visible>false</Visible>
-            <Pack>false</Pack>
-        </Content>
-        <Content Include="$(ElevatorPackageDllPath)" Link="Assets\Utilities\getfilesiginforedist.dll" Condition="Exists('$(ElevatorPackageDllPath)')">
-            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-            <Visible>false</Visible>
-            <Pack>false</Pack>
         </Content>
         <Content Update="Assets\Utilities\install_scoop.cmd">
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

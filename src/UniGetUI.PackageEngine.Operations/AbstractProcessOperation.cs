@@ -102,9 +102,12 @@ public abstract class AbstractProcessOperation : AbstractOperation
         Line($" - FileName: \"{process.StartInfo.FileName.Trim()}\"", LineType.VerboseDetails);
         Line($" - Arguments: \"{process.StartInfo.Arguments.Trim()}\"", LineType.VerboseDetails);
         Line($"Start Time: \"{DateTime.Now}\"", LineType.VerboseDetails);
-        Line($"If UniGetUI.exe is not elevated, this operation may fail. Elevator cannot be used.", LineType.VerboseDetails);
+        Line(
+            "If UniGetUI.exe is not elevated and GSudo is unavailable, this operation may fail.",
+            LineType.VerboseDetails
+        );
 
-        // An empty FileName means elevation was required but no elevator (UniGetUI Elevator/GSudo) is available
+        // An empty FileName means elevation was required but GSudo is unavailable
         if (string.IsNullOrWhiteSpace(process.StartInfo.FileName))
         {
             Line(
