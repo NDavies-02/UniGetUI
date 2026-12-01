@@ -10,6 +10,8 @@ namespace UniGetUI
 {
     public static class EntryPoint
     {
+        private const string RestartParentProcessArgument = "--unigetui-restart-parent";
+
         [STAThread]
         private static void Main(string[] args)
         {
@@ -81,7 +83,18 @@ namespace UniGetUI
                 }
                 else
                 {
-                    CoreData.WasDaemon = CoreData.IsDaemon = args.Contains(CLIHandler.DAEMON);
+                    string[] applicationArguments = RemoveRestartParentProcessArgument(
+                        args,
+                        out (int ProcessId, long StartTimeTicks)? parentProcess
+                    );
+                    if (parentProcess is { } parent)
+                    {
+                        WaitForRestartParentExit(parent);
+                    }
+
+                    CoreData.WasDaemon = CoreData.IsDaemon = applicationArguments.Contains(
+                        CLIHandler.DAEMON
+                    );
                     _ = AsyncMain();
                 }
             }
@@ -91,7 +104,92 @@ namespace UniGetUI
             }
         }
 
-        public static bool RestartAsAdministrator() 
+        private static string[] RemoveRestartParentProcessArgument(
+            string[] arguments,
+            out (int ProcessId, long StartTimeTicks)? parentProcess
+        )
+        {
+            List<string> applicationArguments = [];
+            parentProcess = null;
+
+            for (int i = 0; i < arguments.Length; i++)
+            {
+                if (arguments[i] != RestartParentProcessArgument)
+                {
+                    applicationArguments.Add(arguments[i]);
+                    continue;
+                }
+
+                if (
+                    parentProcess is not null
+                    || i + 2 >= arguments.Length
+                    || !int.TryParse(
+                        arguments[i + 1],
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out int processId
+                    )
+                    || processId <= 0
+                    || !long.TryParse(
+                        arguments[i + 2],
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out long startTimeTicks
+                    )
+                    || startTimeTicks <= 0
+                )
+                {
+                    throw new ArgumentException("Invalid elevated-restart handoff arguments.");
+                }
+
+                parentProcess = (processId, startTimeTicks);
+                i += 2;
+            }
+
+            return applicationArguments.ToArray();
+        }
+
+        private static void WaitForRestartParentExit((int ProcessId, long StartTimeTicks) parent)
+        {
+            Process parentProcess;
+            try
+            {
+                parentProcess = Process.GetProcessById(parent.ProcessId);
+            }
+            catch (ArgumentException)
+            {
+                return;
+            }
+
+            using (parentProcess)
+            {
+                if (parentProcess.StartTime.ToUniversalTime().Ticks != parent.StartTimeTicks)
+                {
+                    Logger.Warn(
+                        "The process ID for the elevated-restart handoff has been reused; continuing without waiting."
+                    );
+                    return;
+                }
+
+                Logger.Info("Waiting for the unelevated instance to exit before starting elevated.");
+                parentProcess.WaitForExit();
+            }
+        }
+
+        public static IEnumerable<string> GetCommandLineArguments()
+        {
+            string[] arguments = Environment.GetCommandLineArgs();
+            for (int i = 0; i < arguments.Length; i++)
+            {
+                if (arguments[i] == RestartParentProcessArgument)
+                {
+                    i += 2;
+                    continue;
+                }
+
+                yield return arguments[i];
+            }
+        }
+
+        public static bool RestartAsAdministrator()
         {
             try
             {
@@ -113,6 +211,17 @@ namespace UniGetUI
                 {
                     startInfo.ArgumentList.Add(argument);
                 }
+
+                using Process currentProcess = Process.GetCurrentProcess();
+                startInfo.ArgumentList.Add(RestartParentProcessArgument);
+                startInfo.ArgumentList.Add(
+                    currentProcess.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)
+                );
+                startInfo.ArgumentList.Add(
+                    currentProcess.StartTime.ToUniversalTime().Ticks.ToString(
+                        System.Globalization.CultureInfo.InvariantCulture
+                    )
+                );
 
                 Process.Start(startInfo);
                 return true;

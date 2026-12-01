@@ -57,7 +57,7 @@ namespace UniGetUI.Interface
             "Many package management operations require UniGetUI to be elevated. " +
             "Restart UniGetUI with administrator privileges to enable full functionality.";
             AdminWarningBanner.Severity = InfoBarSeverity.Warning;
-            // AdminWarningBanner.ActionButton = restartButton;
+            AdminWarningBanner.ActionButton = restartButton;
             AdminWarningBanner.IsClosable = true;
             AdminWarningBanner.IsOpen = true;
         }
@@ -102,7 +102,7 @@ namespace UniGetUI.Interface
             ApplyProxyVariableToProcess();
             _applySubtitleToWindow();
 
-            foreach (var arg in Environment.GetCommandLineArgs())
+            foreach (var arg in EntryPoint.GetCommandLineArguments())
             {
                 ParametersToProcess.Enqueue(arg);
             }
