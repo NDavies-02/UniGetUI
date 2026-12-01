@@ -242,7 +242,7 @@
         "Product"
         {
         "Name" = "8:Microsoft Visual Studio"
-        "ProductName" = "8:UniGetUI"
+        "ProductName" = "8:FluentUpdater"
         "ProductCode" = "8:{4896DCDD-E250-45EE-814B-0A6591D1AC00}"
         "PackageCode" = "8:{03CA204E-D817-4486-B0C3-C2A31BD2EBA1}"
         "UpgradeCode" = "8:{AA73EEF1-B0C1-4CDD-AA20-97C49E1085DA}"
@@ -255,7 +255,7 @@
         "Manufacturer" = "8:Martí Climent"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
-        "Title" = "8:UniGetUI"
+        "Title" = "8:FluentUpdater"
         "Subject" = "8:"
         "ARPCONTACT" = "8:Martí Climent"
         "Keywords" = "8:"
