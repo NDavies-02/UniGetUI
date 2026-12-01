@@ -238,7 +238,7 @@ namespace UniGetUI.Interface
                 _currentSubtitle += " - ";
             _currentSubtitle += line;
             _currentSubtitlePxLength = _currentSubtitle.Length * 4;
-            Title = "UniGetUI " + _currentSubtitle;
+            Title = "FluentUpdater " + _currentSubtitle;
             TitleBar.Subtitle = subtitleCollapsed is true ? "" : _currentSubtitle;
         }
 
@@ -1044,7 +1044,7 @@ namespace UniGetUI.Interface
             }
             else if (titleCollapsed is not false && TitleBar.ActualWidth > HIDE_TITLE_LIMIT)
             {
-                TitleBar.Title = "UniGetUI";
+                TitleBar.Title = "FluentUpdater";
                 GlobalSearchBox.Width = MAX_SEARCHBOX_W;
                 titleCollapsed = false;
             }

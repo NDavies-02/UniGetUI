@@ -7,7 +7,7 @@
   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:widgets="using:UniGetUI.Interface.Widgets"
-  Title="UniGetUI"
+  Title="FluentUpdater"
   mc:Ignorable="d"
 >
   <Window.SystemBackdrop>
@@ -25,7 +25,7 @@
 
     <TitleBar
       x:Name="TitleBar"
-      Title="UniGetUI"
+      Title="FluentUpdater"
       Grid.Row="0"
       Margin="0,0,0,-4"
       HorizontalContentAlignment="Center"
@@ -172,7 +172,7 @@
                 FontSize="90"
                 FontWeight="ExtraBlack"
                 HorizontalTextAlignment="Right"
-                Text="UniGetUI"
+                Text="FluentUpdater"
               />
               <widgets:TranslatedTextBlock
                 HorizontalAlignment="Center"
