@@ -370,6 +370,7 @@
         x:Name="OperationSplitter"
         Grid.Row="1"
         Grid.Column="0"
+        AutomationProperties.Name="Resize operation list"
         Height="12"
         Margin="1,0,1,0"
         Padding="0,0,0,0"
@@ -386,6 +387,7 @@
         <HyperlinkButton
           Name="ExpandCollapseOpList"
           Grid.Column="1"
+          AutomationProperties.Name="Expand or collapse operation list"
           Height="12"
           Padding="12,0,12,0"
           Click="ExpandCollapseOpList_Click"

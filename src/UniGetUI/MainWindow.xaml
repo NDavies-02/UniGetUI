@@ -32,6 +32,7 @@
       BackRequested="TitleBar_OnBackRequested"
       IsBackButtonVisible="False"
       IsPaneToggleButtonVisible="True"
+      IsTabStop="False"
       PaneToggleRequested="TitleBar_PaneToggleRequested"
       SizeChanged="TitleBar_SizeChanged"
       Visibility="Collapsed"
@@ -103,7 +104,11 @@
       />
     </StackPanel>
     <Frame Name="MainContentFrame" Grid.Row="2">
-      <Grid Background="{StaticResource ProgressBarBorderThemeBrush}" Visibility="Visible">
+      <Grid
+        AutomationProperties.Name="Loading screen"
+        Background="{StaticResource ProgressBarBorderThemeBrush}"
+        Visibility="Visible"
+      >
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="Auto" />

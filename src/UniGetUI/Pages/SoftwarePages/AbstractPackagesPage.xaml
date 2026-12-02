@@ -46,6 +46,8 @@
           <CheckBox
             Grid.Row="0"
             Grid.Column="0"
+            AutomationProperties.AccessibilityView="Raw"
+            IsTabStop="False"
             VerticalAlignment="Center"
             IsChecked="{x:Bind IsChecked, Mode=TwoWay}"
           />
@@ -281,6 +283,8 @@
 
           <CheckBox
             Grid.Column="2"
+            AutomationProperties.AccessibilityView="Raw"
+            IsTabStop="False"
             Margin="1,-4,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
@@ -414,6 +418,8 @@
 
           <CheckBox
             Grid.Row="0"
+            AutomationProperties.AccessibilityView="Raw"
+            IsTabStop="False"
             Margin="1,-4,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
@@ -642,6 +648,7 @@
           <ToggleButton
             x:Name="ToggleFiltersButton"
             Grid.Column="0"
+            AutomationProperties.Name="Filters"
             Height="36"
             Margin="1,4"
             Padding="8,4"
@@ -691,6 +698,7 @@
             Height="36"
             Margin="0,0,1,0"
             x:FieldModifier="protected"
+            AutomationProperties.Name="{x:Bind MainToolbarButtonText.Text, Mode=OneWay}"
             BorderThickness="0"
             CornerRadius="4,0,0,4"
           >
@@ -715,6 +723,7 @@
             Height="36"
             Padding="4"
             x:FieldModifier="protected"
+            AutomationProperties.Name="More actions"
             BorderThickness="0"
             CornerRadius="0,4,4,0"
           >
@@ -728,6 +737,8 @@
           HorizontalAlignment="Left"
           x:FieldModifier="protected"
           DefaultLabelPosition="Right"
+          IsTabStop="False"
+          OverflowButtonVisibility="Collapsed"
         />
       </Grid>
     </Grid>
@@ -962,6 +973,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Package Name"
                     >
                       <RadioButton.Content>
                         <widgets:TranslatedTextBlock Text="Package Name" WrappingMode="Wrap" />
@@ -972,6 +984,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Package ID"
                     >
                       <RadioButton.Content>
                         <widgets:TranslatedTextBlock Text="Package ID" WrappingMode="Wrap" />
@@ -982,6 +995,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Both"
                       IsChecked="True"
                     >
                       <RadioButton.Content>
@@ -993,6 +1007,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Exact match"
                     >
                       <RadioButton.Content>
                         <widgets:TranslatedTextBlock Text="Exact match" WrappingMode="Wrap" />
@@ -1003,6 +1018,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Show similar packages"
                     >
                       <RadioButton.Content>
                         <widgets:TranslatedTextBlock
@@ -1066,6 +1082,8 @@
               Name="CheckboxHeader"
               Grid.Column="0"
               Grid.ColumnSpan="3"
+              AutomationProperties.AccessibilityView="Raw"
+              IsTabStop="False"
               Padding="0"
               HorizontalAlignment="Stretch"
               BorderThickness="0"
@@ -1205,6 +1223,8 @@
           x:Name="FiltersResizer"
           Width="12"
           Margin="-12,0,0,0"
+          AutomationProperties.AccessibilityView="Raw"
+          IsTabStop="False"
           Padding="0,0,0,0"
           HorizontalAlignment="Left"
           Binding="{x:Bind FilteringPanel.OpenPaneLength, Mode=TwoWay}"
