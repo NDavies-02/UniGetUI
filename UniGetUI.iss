@@ -25,7 +25,7 @@ AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 VersionInfoVersion=6.0.0
 VersionInfoProductVersion=6.0.0
-DefaultDirName="{autopf64}\UniGetUI"
+DefaultDirName="{autopf64}\FluentUpdater"
 DisableProgramGroupPage=yes
 DisableDirPage=no
 DirExistsWarning=no
@@ -33,7 +33,7 @@ CloseApplications=no
 ; Default to per-user install mode and let the dialog opt into all-users installs when needed.
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
-OutputBaseFilename=UniGetUI Installer
+OutputBaseFilename=FluentUpdater Installer
 OutputDir=.     
 ; Comment line below to disable digital signature of installer
 SignTool=azsign
