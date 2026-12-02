@@ -3,6 +3,7 @@
         <TargetFramework>$(WindowsTargetFramework)</TargetFramework>
         <TargetFrameworks />
         <OutputType>WinExe</OutputType>
+        <AssemblyName>FluentUpdater</AssemblyName>
         <RootNamespace>UniGetUI</RootNamespace>
         <ApplicationManifest>app.manifest</ApplicationManifest>
         <UseWinUI>true</UseWinUI>

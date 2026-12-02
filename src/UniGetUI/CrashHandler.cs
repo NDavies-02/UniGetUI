@@ -28,7 +28,7 @@ public static class CrashHandler
         {
             string installerPath = Path.Join(
                 CoreData.UniGetUIExecutableDirectory,
-                "UniGetUI.Installer.exe"
+                "FluentUpdater.Installer.exe"
             );
             bool canAutoRepair = File.Exists(installerPath);
 

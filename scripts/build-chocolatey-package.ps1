@@ -156,7 +156,7 @@ if ($BuildLocalInstaller -and $InstallerPath) {
 }
 
 $useEmbeddedInstaller = $BuildLocalInstaller -or -not [string]::IsNullOrWhiteSpace($InstallerPath)
-$installerAssetName = 'UniGetUI.Installer.x64.exe'
+$installerAssetName = 'FluentUpdater.Installer.x64.exe'
 $installerUrl = $null
 $release = $null
 

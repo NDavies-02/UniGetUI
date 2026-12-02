@@ -443,7 +443,12 @@ namespace UniGetUI.Interface
                         Logger.ImportantInfo("Begin attempt to open the package bundle " + param);
                         NavigationPage.LoadBundleFromFile(param);
                     }
-                    else if (param.EndsWith("UniGetUI.exe") || param.EndsWith("UniGetUI.dll"))
+                    else if (
+                        param.EndsWith("FluentUpdater.exe")
+                        || param.EndsWith("FluentUpdater.dll")
+                        || param.EndsWith("UniGetUI.exe")
+                        || param.EndsWith("UniGetUI.dll")
+                    )
                     {
                         /* Skip */
                     }
@@ -452,7 +457,12 @@ namespace UniGetUI.Interface
                         Logger.Warn("Attempted to open the unrecognized file " + param);
                     }
                 }
-                else if (param.EndsWith("UniGetUI.exe") || param.EndsWith("UniGetUI.dll"))
+                else if (
+                    param.EndsWith("FluentUpdater.exe")
+                    || param.EndsWith("FluentUpdater.dll")
+                    || param.EndsWith("UniGetUI.exe")
+                    || param.EndsWith("UniGetUI.dll")
+                )
                 {
                     /* Skip */
                 }

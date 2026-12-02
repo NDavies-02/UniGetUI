@@ -301,7 +301,7 @@ namespace UniGetUI.Core.Data
                 );
 
                 return OperatingSystem.IsWindows()
-                    ? Path.Join(UniGetUIExecutableDirectory, "UniGetUI.exe")
+                    ? Path.Join(UniGetUIExecutableDirectory, "FluentUpdater.exe")
                     : NormalizeExecutablePath(Path.Join(UniGetUIExecutableDirectory, "UniGetUI"));
             }
         }

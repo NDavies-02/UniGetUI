@@ -1,7 +1,7 @@
 #!/usr/bin/env pwsh
 <#
 .SYNOPSIS
-    Builds UniGetUI, produces the published output, and packages artifacts.
+    Builds FluentUpdater, produces the published output, and packages artifacts.
 
 .PARAMETER Configuration
     Build configuration (Debug or Release). Default: Release.
@@ -61,7 +61,7 @@ if ($Version) {
 $AssemblyInfoPath = Join-Path $SrcDir "SharedAssemblyInfo.cs"
 $VersionMatch = Select-String -Path $AssemblyInfoPath -Pattern 'AssemblyInformationalVersion\("([^"]+)"\)'
 $PackageVersion = if ($VersionMatch) { $VersionMatch.Matches[0].Groups[1].Value } else { "0.0.0" }
-Write-Host "Building UniGetUI version: $PackageVersion"
+Write-Host "Building FluentUpdater version: $PackageVersion"
 
 # --- Test ---
 if (-not $SkipTests) {
@@ -91,9 +91,6 @@ New-Item $BinDir -ItemType Directory | Out-Null
 # Move published output into unigetui_bin
 Get-ChildItem $PublishDir | Move-Item -Destination $BinDir -Force
 
-# WingetUI.exe alias for backward compat
-Copy-Item (Join-Path $BinDir "UniGetUI.exe") (Join-Path $BinDir "WingetUI.exe") -Force
-
 # --- Package output ---
 if (Test-Path $OutputPath) { Remove-Item $OutputPath -Recurse -Force }
 New-Item $OutputPath -ItemType Directory | Out-Null
@@ -119,7 +116,7 @@ if (-not $SkipInstaller) {
 
     if ($IsccPath) {
         Write-Host "`n=== Building installer ===" -ForegroundColor Cyan
-        $InstallerBaseName = "UniGetUI.Installer.$Platform"
+        $InstallerBaseName = "FluentUpdater.Installer.$Platform"
         $IssPath = Join-Path $RepoRoot "UniGetUI.iss"
         $IssContent = Get-Content $IssPath -Raw
 

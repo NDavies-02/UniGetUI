@@ -5,7 +5,7 @@
 #define MyAppName "FluentUpdater"
 #define MyAppPublisher "Nathan Davies"
 #define MyAppURL "https://github.com/NDavies-02/FluentUpdater"
-#define MyAppExeName "UniGetUI.exe"
+#define MyAppExeName "FluentUpdater.exe"
 
 #define public Dependency_Path_NetCoreCheck "InstallerExtras\"
 #include "InstallerExtras\CodeDependencies.iss"
@@ -33,7 +33,7 @@ CloseApplications=no
 ; Default to per-user install mode and let the dialog opt into all-users installs when needed.
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
-OutputBaseFilename=FluentUpdater Installer
+OutputBaseFilename=FluentUpdater.Installer
 OutputDir=.     
 ; Comment line below to disable digital signature of installer
 SignTool=azsign
@@ -42,7 +42,7 @@ SignedUninstaller=yes
 SignedUninstallerDir=InstallerExtras\
 MinVersion=10.0
 SetupIconFile=src\UniGetUI\Assets\Images\icon.ico
-UninstallDisplayIcon={app}\UniGetUI.exe
+UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma
 SolidCompression=yes
 WizardStyle=modern dynamic
@@ -58,7 +58,7 @@ UsePreviousAppDir=yes
 ChangesEnvironment=yes
 RestartIfNeededByRun=no
 Uninstallable=WizardIsTaskSelected('regularinstall')
-AppModifyPath="{app}\UniGetUI.Installer.exe" /silent /NoDeployInstaller
+AppModifyPath="{app}\FluentUpdater.Installer.exe" /silent /NoDeployInstaller
 
 
 [Languages]
@@ -107,8 +107,9 @@ end;
 
 procedure KillRunningApps;
 begin
-    TaskKill('WingetUI.exe');
+    TaskKill('FluentUpdater.exe');
     TaskKill('UniGetUI.exe');
+    TaskKill('WingetUI.exe');
 end;
 
 function CmdLineParamExists(const Value: string): Boolean;
@@ -194,7 +195,7 @@ Name: "regularinstall\desktopicon"; Description: "{cm:RegDesktopIcon}"; GroupDes
 Name: "regularinstall\chocoinstall"; Description: "{cm:ChocoInstall}"; GroupDescription: "{cm:ShCuts}";
 
 [Registry]
-Root: HKCU; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "WingetUI"; ValueData: """{app}\UniGetUI.exe"" --daemon"; Flags: uninsdeletevalue noerror; Tasks: regularinstall;
+Root: HKCU; Subkey: "SOFTWARE\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "WingetUI"; ValueData: """{app}\{#MyAppExeName}"" --daemon"; Flags: uninsdeletevalue noerror; Tasks: regularinstall;
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run"; ValueType: binary; ValueName: "WingetUI"; ValueData: "03"; Flags: uninsdeletevalue; Tasks: regularinstall; Check: CmdLineParamExists('/NoRunOnStartup');
 
 // Register the unigetui:// deep link
@@ -212,7 +213,7 @@ Root: HKA; Subkey: "Software\Classes\UniGetUI.PackageBundle\shell\open\command";
 
 [Files]
 ; Deploy installer for autorepair jobs (unless disabled)
-Source: "{srcexe}"; DestDir: "{app}"; DestName: "UniGetUI.Installer.exe"; Flags: external ignoreversion; Tasks: regularinstall; Check: not CmdLineParamExists('/NoDeployInstaller');
+Source: "{srcexe}"; DestDir: "{app}"; DestName: "FluentUpdater.Installer.exe"; Flags: external ignoreversion; Tasks: regularinstall; Check: not CmdLineParamExists('/NoDeployInstaller');
 ; Deploy integrity tree
 Source: "unigetui_bin\IntegrityTree.json"; DestDir: "{app}"; Flags: createallsubdirs ignoreversion recursesubdirs;
 ; Deploy executable files
@@ -238,5 +239,6 @@ Filename: "{app}\{#MyAppExeName}"; Parameters: "--enable-setting UseSystemChocol
 [UninstallRun]    
 ; Remove WingetUI Notification registries
 ; Filename: "{app}\{#MyAppExeName}"; Parameters: "--uninstall-unigetui"; Flags: skipifdoesntexist runhidden;
+Filename: {sys}\taskkill.exe; Parameters: "/f /im FluentUpdater.exe"; Flags: skipifdoesntexist runhidden; RunOnceId: "KillFluentUpdater"
 Filename: {sys}\taskkill.exe; Parameters: "/f /im WingetUI.exe"; Flags: skipifdoesntexist runhidden; RunOnceId: "KillWingetUI"
 Filename: {sys}\taskkill.exe; Parameters: "/f /im UniGetUI.exe"; Flags: skipifdoesntexist runhidden; RunOnceId: "KillUniGetUI"

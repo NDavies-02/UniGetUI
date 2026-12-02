@@ -181,9 +181,6 @@ jobs:
           New-Item "unigetui_bin" -ItemType Directory | Out-Null
           Get-ChildItem $PublishDir | Move-Item -Destination "unigetui_bin" -Force
 
-          # Backward-compat alias
-          Copy-Item "unigetui_bin/UniGetUI.exe" "unigetui_bin/WingetUI.exe" -Force
-
       - name: Build installer
         shell: pwsh
         run: |
@@ -205,7 +202,7 @@ jobs:
             $issContentNoSign = $issContentNoSign -Replace '(?m)^SignedUninstaller=yes', 'SignedUninstaller=no'
             Set-Content $IssPath $issContentNoSign -NoNewline
 
-            $InstallerBaseName = "UniGetUI.Installer.$Platform"
+            $InstallerBaseName = "FluentUpdater.Installer.$Platform"
             & ISCC.exe $IssPath /F"$InstallerBaseName" /O"$OutputDir"
             if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed with exit code $LASTEXITCODE" }
           }
@@ -253,19 +250,19 @@ jobs:
         with:
           path: output
 
-      - name: Add legacy installer filename
+      - name: Add updater-compatible generic installer asset
         shell: pwsh
         working-directory: output
         run: |
-          $InstallerFiles = Get-ChildItem -Path . -Recurse -File -Filter "UniGetUI.Installer.x64.exe"
+          $InstallerFiles = Get-ChildItem -Path . -Recurse -File -Filter "FluentUpdater.Installer.x64.exe"
           if (-not $InstallerFiles) {
-            throw "Could not find UniGetUI.Installer.x64.exe in downloaded artifacts"
+            throw "Could not find FluentUpdater.Installer.x64.exe in downloaded artifacts"
           }
 
           $InstallerFiles | ForEach-Object {
-            $LegacyInstallerPath = Join-Path $_.DirectoryName "UniGetUI.Installer.exe"
-            Copy-Item -Path $_.FullName -Destination $LegacyInstallerPath -Force
-            Write-Host "Created legacy installer alias: $LegacyInstallerPath"
+            $GenericInstallerPath = Join-Path $_.DirectoryName "UniGetUI.Installer.exe"
+            Copy-Item -Path $_.FullName -Destination $GenericInstallerPath -Force
+            Write-Host "Created updater-compatible installer asset: $GenericInstallerPath"
           }
 
       - name: Generate consolidated checksums

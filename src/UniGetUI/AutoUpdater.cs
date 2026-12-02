@@ -84,7 +84,7 @@ public class AutoUpdater
                 InstallerDownloadUrl = InstallerDownloadUrl.Replace("$TAG", LatestVersion);
 
                 Logger.Info($"An update to FluentUpdater {LatestVersion} is available");
-                string InstallerPath = Path.Join(CoreData.UniGetUIDataDirectory, "UniGetUI Updater.exe");
+                string InstallerPath = Path.Join(CoreData.UniGetUIDataDirectory, "FluentUpdater.Installer.exe");
 
                 if (File.Exists(InstallerPath)
                     && await CheckInstallerHash(InstallerPath, InstallerHash))
