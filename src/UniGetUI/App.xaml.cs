@@ -126,7 +126,7 @@ namespace UniGetUI
                 }
 
                 Logger.Warn(
-                    "GSudo was not found. Elevated operations will fail unless UniGetUI is running as administrator."
+                    "GSudo was not found. Elevated operations will fail unless FluentUpdater is running as administrator."
                 );
             }
             catch (Exception ex)
