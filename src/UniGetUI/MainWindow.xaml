@@ -175,16 +175,9 @@
                 VerticalAlignment="Center"
                 FontFamily="Segoe UI Variable Display"
                 FontSize="90"
-                FontWeight="ExtraBlack"
+                FontWeight="SemiBold"
                 HorizontalTextAlignment="Right"
                 Text="FluentUpdater"
-              />
-              <widgets:TranslatedTextBlock
-                HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                FontFamily="Segoe UI Variable"
-                FontSize="20"
-                Text="Package management made easy"
               />
             </StackPanel>
           </Border>
