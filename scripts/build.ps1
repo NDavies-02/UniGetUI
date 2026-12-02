@@ -95,7 +95,7 @@ Get-ChildItem $PublishDir | Move-Item -Destination $BinDir -Force
 if (Test-Path $OutputPath) { Remove-Item $OutputPath -Recurse -Force }
 New-Item $OutputPath -ItemType Directory | Out-Null
 
-$ZipPath = Join-Path $OutputPath "UniGetUI.$Platform.zip"
+$ZipPath = Join-Path $OutputPath "FluentUpdater.$Platform.zip"
 Write-Host "`n=== Refreshing integrity tree before zip packaging ===" -ForegroundColor Cyan
 & (Join-Path $PSScriptRoot "refresh-integrity-tree.ps1") -Path $BinDir -FailOnUnexpectedFiles
 

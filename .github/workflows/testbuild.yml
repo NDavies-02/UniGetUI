@@ -219,7 +219,7 @@ jobs:
           .\scripts\refresh-integrity-tree.ps1 -Path $PWD/unigetui_bin -FailOnUnexpectedFiles
 
           # Zip
-          Compress-Archive -Path "unigetui_bin/*" -DestinationPath "output/UniGetUI.$Platform.zip" -CompressionLevel Optimal
+          Compress-Archive -Path "unigetui_bin/*" -DestinationPath "output/FluentUpdater.$Platform.zip" -CompressionLevel Optimal
 
           # Installer is created in output during the previous step
 
@@ -298,7 +298,7 @@ jobs:
           echo "::endgroup::"
 
           $ReleaseTag = "v$PackageVersion"
-          $ReleaseTitle = "UniGetUI v${PackageVersion}"
+          $ReleaseTitle = "FluentUpdater v${PackageVersion}"
           $Repository = $Env:GITHUB_REPOSITORY
           $DraftArg = if ($DraftRelease) { '--draft' } else { $null }
 
