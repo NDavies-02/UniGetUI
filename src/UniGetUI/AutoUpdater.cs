@@ -120,6 +120,7 @@ public class AutoUpdater
 
             if (Verbose) ShowMessage_ThreadSafe(
                 CoreTools.Translate("FluentUpdater is up to date."),
+                CoreTools.Translate("No updates are available"),
                 InfoBarSeverity.Success,
                 true
             );
