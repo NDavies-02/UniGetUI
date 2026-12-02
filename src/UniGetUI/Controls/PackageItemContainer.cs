@@ -25,10 +25,10 @@ namespace UniGetUI.Interface.Widgets
         public PackageItemContainerAutomationPeer(PackageItemContainer owner)
             : base(owner) => _owner = owner;
 
-        public Microsoft.UI.Xaml.Automation.Provider.ToggleState ToggleState =>
+        public Microsoft.UI.Xaml.Automation.ToggleState ToggleState =>
             _owner.Wrapper?.IsChecked == true
-                ? Microsoft.UI.Xaml.Automation.Provider.ToggleState.On
-                : Microsoft.UI.Xaml.Automation.Provider.ToggleState.Off;
+                ? Microsoft.UI.Xaml.Automation.ToggleState.On
+                : Microsoft.UI.Xaml.Automation.ToggleState.Off;
 
         public void Toggle()
         {
