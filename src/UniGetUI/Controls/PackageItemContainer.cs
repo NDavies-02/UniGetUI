@@ -16,7 +16,7 @@ namespace UniGetUI.Interface.Widgets
             new PackageItemContainerAutomationPeer(this);
     }
 
-    internal sealed class PackageItemContainerAutomationPeer
+    internal sealed partial class PackageItemContainerAutomationPeer
         : FrameworkElementAutomationPeer,
             IToggleProvider
     {
