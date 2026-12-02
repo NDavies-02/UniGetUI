@@ -102,8 +102,16 @@ namespace UniGetUI.Interface.Pages
             LoadLog();
         }
 
-        public void OnEnter() => LoadLog();
+        public void OnEnter()
+        {
+            MainApp.Instance.MainWindow.GlobalSearchBox.Visibility = Visibility.Collapsed;
+            LoadLog();
+        }
 
-        public void OnLeave() => LogTextBox.Blocks.Clear();
+        public void OnLeave()
+        {
+            MainApp.Instance.MainWindow.GlobalSearchBox.Visibility = Visibility.Visible;
+            LogTextBox.Blocks.Clear();
+        }
     }
 }
