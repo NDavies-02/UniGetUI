@@ -83,7 +83,7 @@ public class AutoUpdater
                 WasCheckingForUpdates = false;
                 InstallerDownloadUrl = InstallerDownloadUrl.Replace("$TAG", LatestVersion);
 
-                Logger.Info($"An update to FluentUpdater version {LatestVersion} is available");
+                Logger.Info($"An update to FluentUpdater {LatestVersion} is available");
                 string InstallerPath = Path.Join(CoreData.UniGetUIDataDirectory, "UniGetUI Updater.exe");
 
                 if (File.Exists(InstallerPath)
@@ -119,8 +119,7 @@ public class AutoUpdater
             }
 
             if (Verbose) ShowMessage_ThreadSafe(
-                CoreTools.Translate("Great! You are on the latest version."),
-                CoreTools.Translate("There are no new UniGetUI versions to be installed"),
+                CoreTools.Translate("FluentUpdater is up to date."),
                 InfoBarSeverity.Success,
                 true
             );
@@ -244,8 +243,8 @@ public class AutoUpdater
             AppNotificationBuilder builder = new AppNotificationBuilder()
                 .SetScenario(AppNotificationScenario.Default)
                 .SetTag(CoreData.UniGetUICanBeUpdated.ToString())
-                .AddText(CoreTools.Translate("{0} can be updated to version {1}", "FluentUpdater", NewVersion))
-                .SetAttributionText(CoreTools.Translate("You have currently version {0} installed", CoreData.VersionName))
+                .AddText(CoreTools.Translate("{0} can be updated to {1}", "FluentUpdater", NewVersion))
+                .SetAttributionText(CoreTools.Translate("You have currently {0} installed", CoreData.VersionName))
                 .AddArgument("action", NotificationArguments.Show)
                 .AddButton(new AppNotificationButton(CoreTools.Translate("Update now"))
                     .AddArgument("action", NotificationArguments.ReleaseSelfUpdateLock)
