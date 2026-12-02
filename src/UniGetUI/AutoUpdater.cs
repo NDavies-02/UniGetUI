@@ -18,10 +18,10 @@ public class AutoUpdater
     public static Window Window = null!;
     public static InfoBar Banner = null!;
     //------------------------------------------------------------------------------------------------------------------
-    private const string STABLE_ENDPOINT = "https://raw.githubusercontent.com/NDavies-02/UniGetUI/refs/heads/main/stable.ver";
-    private const string BETA_ENDPOINT = "https://raw.githubusercontent.com/NDavies-02/UniGetUI/refs/heads/main/stable.ver";
-    private const string STABLE_INSTALLER_URL = "https://github.com/NDavies-02/UniGetUI/releases/latest/download/UniGetUI.Installer.exe";
-    private const string BETA_INSTALLER_URL = "https://github.com/NDavies-02/UniGetUI/releases/latest/download/UniGetUI.Installer.exe";
+    private const string STABLE_ENDPOINT = "https://raw.githubusercontent.com/NDavies-02/FluentUpdater/refs/heads/main/stable.ver";
+    private const string BETA_ENDPOINT = "https://raw.githubusercontent.com/NDavies-02/FluentUpdater/refs/heads/main/stable.ver";
+    private const string STABLE_INSTALLER_URL = "https://github.com/NDavies-02/FluentUpdater/releases/latest/download/UniGetUI.Installer.exe";
+    private const string BETA_INSTALLER_URL = "https://github.com/NDavies-02/FluentUpdater/releases/latest/download/UniGetUI.Installer.exe";
     //------------------------------------------------------------------------------------------------------------------
     public static bool ReleaseLockForAutoupdate_Notification;
     public static bool ReleaseLockForAutoupdate_Window;
