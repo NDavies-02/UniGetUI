@@ -49,13 +49,13 @@ namespace UniGetUI.Interface
                 {
                     restartButton.IsEnabled = true;
                     AdminWarningBanner.Severity = InfoBarSeverity.Error;
-                    AdminWarningBanner.Message = "There was a problem. Please try again.";
+                    AdminWarningBanner.Message = "There was a problem starting FluentUpdater with administrative privileges. Please try again.";
                 }
             };
             AdminWarningBanner.Title = "Limited functionality";
             AdminWarningBanner.Message =
-            "Many package management operations require UniGetUI to be elevated. " +
-            "Restart UniGetUI with administrator privileges to enable full functionality.";
+            "Many package management operations require FluentUpdater to be elevated. " +
+            "Restart FluentUpdater with administrator privileges to enable full functionality.";
             AdminWarningBanner.Severity = InfoBarSeverity.Warning;
             AdminWarningBanner.ActionButton = restartButton;
             AdminWarningBanner.IsClosable = true;
@@ -238,7 +238,7 @@ namespace UniGetUI.Interface
                 _currentSubtitle += " - ";
             _currentSubtitle += line;
             _currentSubtitlePxLength = _currentSubtitle.Length * 4;
-            Title = "FluentUpdater " + _currentSubtitle;
+            Title = "FluentUpdater" + _currentSubtitle;
             TitleBar.Subtitle = subtitleCollapsed is true ? "" : _currentSubtitle;
         }
 
