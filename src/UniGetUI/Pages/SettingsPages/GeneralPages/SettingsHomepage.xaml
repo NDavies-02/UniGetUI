@@ -26,7 +26,7 @@
         Click="General"
         Icon="settings"
         Text="General"
-        UnderText="Language, UniGetUI updater, backup and restore your settings"
+        UnderText="Language, FluentUpdater app updates, backup and restore your settings"
       />
         
       <UserControl Height="16" />
