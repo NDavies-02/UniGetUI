@@ -25,7 +25,7 @@ AppSupportURL={#MyAppURL}
 AppUpdatesURL={#MyAppURL}
 VersionInfoVersion=6.0.0
 VersionInfoProductVersion=6.0.0
-DefaultDirName="{autopf64}\FluentUpdater"
+DefaultDirName="{autopf64}\UniGetUI"
 DisableProgramGroupPage=yes
 DisableDirPage=no
 DirExistsWarning=no
@@ -110,6 +110,12 @@ begin
     TaskKill('FluentUpdater.exe');
     TaskKill('UniGetUI.exe');
     TaskKill('WingetUI.exe');
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+    KillRunningApps;
+    Result := '';
 end;
 
 function CmdLineParamExists(const Value: string): Boolean;
@@ -210,6 +216,11 @@ Root: HKA; Subkey: "Software\Classes\UniGetUI.PackageBundle"; ValueType: string;
 Root: HKA; Subkey: "Software\Classes\UniGetUI.PackageBundle\DefaultIcon"; ValueType: string; ValueData: "{app}\{#MyAppExeName},0"; Flags: uninsdeletekey; Tasks: regularinstall;
 Root: HKA; Subkey: "Software\Classes\UniGetUI.PackageBundle\shell\open\command"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"" ""%1"""; Flags: uninsdeletekey; Tasks: regularinstall;
 
+[InstallDelete]
+Type: files; Name: "{app}\UniGetUI.dll"
+Type: files; Name: "{app}\UniGetUI.exe"
+Type: files; Name: "{app}\UniGetUI.Installer.exe"
+Type: files; Name: "{app}\UniGetUI Elevator.exe"
 
 [Files]
 ; Deploy installer for autorepair jobs (unless disabled)

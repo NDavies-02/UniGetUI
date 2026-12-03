@@ -1,39 +1,99 @@
-# UniGet(Win)UI
+# FluentUpdater
 ## Welcome
-`UniGetUI` is an intuitive graphical interface for common command-line package managers on Windows 10 and 11, including [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/), [Scoop](https://scoop.sh/), [Chocolatey](https://chocolatey.org/), [Pip](https://pypi.org/), [Npm](https://www.npmjs.com/), [.NET Tool](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install), [PowerShell Gallery](https://www.powershellgallery.com/), and more.
-With `UniGetUI` you can discover, install, update, and uninstall software from multiple package managers through one interface.  
+`FluentUpdater` is an intuitive graphical interface using WinUI 3 for command-line package managers on Windows 10 and 11, including [WinGet](https://learn.microsoft.com/en-us/windows/package-manager/), [Scoop](https://scoop.sh/), [Chocolatey](https://chocolatey.org/), [Pip](https://pypi.org/), [Npm](https://www.npmjs.com/), [.NET Tool](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install), [PowerShell Gallery](https://www.powershellgallery.com/), and more.
+With `FluentUpdater` you can discover, install, update, and uninstall software from multiple package managers through one interface.  
 
-**Disclaimer:** UniGetUI is not affiliated with the package managers it integrates with. Packages are provided by third parties, so review sources and publishers before installation.  
+**Disclaimer:** FluentUpdater is not affiliated with the package managers it integrates with. Packages are provided by third parties, so review sources and publishers before installation.  
 
 [![Build](https://github.com/NDavies-02/UniGetUI/actions/workflows/u-build-release.yml/badge.svg)](https://github.com/NDavies-02/UniGetUI/actions/workflows/u-build-release.yml)
 
-## Project stewardship
-
-The original UniGetUI was created by Martí Climent and is now maintained by Devolutions. This version of UniGetUI was forked from the last Git commit before the Avalonia UI was added, with some later fixes backported.
-
 ## Table of contents
+ - [Project stewardship](#project-stewardship)
+ - [OS Compatibility](#os-compatibility)
+ - [FluentUpdater Specific Changes](#fluentupdater-specific-changes)
+ - [Features missing or removed from UniGetUI](#features-missing-or-removed-from-unigetui)
  - [Installation](#installation)
+ - [Migration from upstream UniGetUI <=v2026.1.3, or fork versions prior to v6.0.0](#migration-from-upstream-unigetui--v20261x3-or-fork-versions-prior-to-v600)
+ - [Migration from UniGetUI >=v2026.1.4](#migrating-from-unigetui--v20261x4)
+ - [FluentUpdater Clean and Migrate Tool](#fluentupdater-clean-and-migrate-tool)
+ - [FluentUpdater Auto-Updater](#fluentupdater-auto-updater)
  - [Features](#features)
-   - [Supported Package Managers](#supported-package-managers)
+ - [Supported package managers](#supported-package-managers)
  - [UniGetUI Translations & Language Support](#translating-unigetui)
  - [Contributions](#contributions)
  - [Screenshots](#screenshots)
  - [Frequently Asked Questions](#faqs)
  - [Command-line Arguments](cli-arguments.md)
 
+## Project stewardship
+This project started as a fork of UniGetUI `v2026.1.1`, based on the final commit prior to Devolutions adding the Avalonia UI framework. The goal of this fork is to maintain the native WinUI 3 interface, with selected fixes and changes coming from upstream, as well as subjective improvements to interface elements.
+
+Credits for the original UniGetUI project go to Martí Climent and Devolutions. Prior to v6.0.0, this project retained the UniGetUI name, but has been renamed to FluentUpdater to distinguish it from the upstream project. The original UniGetUI project can be found [here](https://github.com/Devolutions/UniGetUI).
+
+## OS Compatibility
+FluentUpdater supports Windows 10 and 11 for both `x64` and `arm64` architectures. Unlike UniGetUI, cross-platform support it out of scope to retain WinUI 3. 
+> [!Caution]  
+> Windows 11 x64 is the only tested build.
+
+## FluentUpdater Specific Changes
+- FluentUpdater retains the WinUI 3 interface, while UniGetUI has switched to Avalonia UI.
+- Minor changes have been made to the interface, such as reorganising buttons and menus to be consistent across different screens.
+	- Improved button labels
+	- Improved context menus
+	- Improved readability of various menu text
+	- Removed outdated or obsolete menu items, such as help links
+	- Smarter searchbar behaviour (does not display on irrelevant screens, such as Settings)
+	- Cleaner title bar and taskbar labels
+- Some small upstream fixes have been backported, including improvements to PowerShell updates, accessibility improvements for screen reader users, bug and crash fixes, and more.
+- Telemetry has been removed
+- Application size has been reduced (in comparison to UniGetUI v2026.1.1)
+- Simplified settings menu
+- Chocolatey CLI and Winget CLI is still bundled, no Pinget (UniGetUI v2026.1.7 and v2026.1.8)
+
+## Features missing or removed from UniGetUI
+- Missing: Cross-platform support (by virtue of retaining WinUI 3)
+- Missing: Minimum update age setting from 2026.1.5 (not planned)
+- Missing: Translation updates
+- Removed: Share package feature (was also removed in Devolutions' UniGetUI)
+- Removed: GitHub account sign-in for cloud package backup (local backup remains)
+- Removed: Devolutions new update system (revert to legacy GitHub system)
+- Removed: Other references to Devolutions and legacy Marti Climent links
+- Removed: UniGetUI Elevator (it was only compatible with signed, original UniGetUI builds; elevating FluentUpdater itself is now required for elevated operations)
+- Removed: Telemetry (The telemetry backend has been disabled and largely removed. Associated settings have also been removed.)
+- Missing: All features added in UniGetUI 2026.2.2 and later
+
 ## Installation
 To install this fork of UniGetUI, you should download the [latest release from the Releases page](https://github.com/NDavies-02/WinGetUI/releases/latest). Identify the correct architecture (`arm64` or `x64`) and download the corresponding `UniGetUI.Installer.[arch].exe` file. Alternatively, portable `.zip` versions are available for both architectures.
 
-> [!Warning]  
-> The release is unsigned. Therefore, User Account Control dialogues will be the yellow, 'Unknown Publisher' dialog.
+## Migration from upstream UniGetUI <=v2026.1.3, or fork versions prior to v6.0.0
+For users using UniGetUI v2026.1.1 or earlier, and versions from this fork prior to v6.0.0, there are two methods to migrate to FluentUpdater.
 
-## UniGetUI Cleanup Script  
-The cleanup script now has its [own documentation](https://github.com/NDavies-02/UniGetUI/blob/main/UniGetUI%20Cleaner.md).
+### Method 1: Uninstall UniGetUI and install FluentUpdater
+1. Backup your UniGetUI settings (Settings > General > Export settings to a local file).
+2. Uninstall UniGetUI via the Control Panel or Settings app.
+3. Download and install the latest FluentUpdater release from the [Releases page](https://github.com/NDavies-02/FluentUpdater/releases/latest). For most users, the x64 installer is the correct choice.
+> [!Note]
+> The installer defaults to `C:\Program Files\UniGetUI` for compatibility reasons. For fresh installs, it is recommended to change the install path to `C:\Program Files\FluentUpdater`. Additionally, the AppData folder will use `C:\Users\<username>\AppData\Local\UniGetUI` for compatibility reasons, and cannot be changed. This may change in future releases.  
 
-## UniGetUI Auto-Updater
+4. Import your settings into FluentUpdater (Settings > General > Import settings from a local file).
+5. Restart FluentUpdater to apply the imported settings.
+
+### Method 2:  Install FluentUpdater over UniGetUI, then use the migration script
+1. Download and install the latest FluentUpdater release from the [Releases page](https://github.com/NDavies-02/FluentUpdater/releases/latest). For most users, the x64 installer is the correct choice.
+2. Download and run the FluentUpdater Clean and Migrate Tool from the extras folder in the source code, or from the same page as the installer. By default, this tool removes legacy executables and non-English language files.
+3. Check your system for shortcuts pointing to UniGetUI. By default, the installer will create new shortcuts for FluentUpdater.
+
+## Migrating from UniGetUI >=v2026.1.4
+The steps are the same, however the later the version of UniGetUI, the less likely your settings will be compatible. You are free to attempt a migration, but a fresh install is recommended.
+
+## FluentUpdater Clean and Migrate Tool  
+The Clean and Migrate Tool now has its [own documentation](new link pending).
+
+## FluentUpdater Auto-Updater
 As of `v4.1.3`, the Auto-Updater functions as expected.
 > [!Note]
-> For versions prior to `v4.1.3` only, the built-in auto-updater will attempt to download and install the latest Devolutions release. You should disable updates by going to Settings > General preferences > UniGetUI updater > Update UniGetUI automatically. You may also need to ignore the update in the Software Updates screen. Alternatively, update to UniGetUI `v4.1.3` which resolves this problem.
+> UniGetUI may appear as an updatable package in the `winget` package manager, please add it to the ignore list.
+> For versions prior to `v4.1.3` only, the built-in auto-updater will attempt to download and install the latest Devolutions release. Disable updates by going to Settings > General preferences > UniGetUI updater > Update UniGetUI automatically. However, it is recommended to use v4.1.3 or later.
 
 ## Features
  - Install, update, and remove software from your system easily in one click: UniGetUI combines the packages from multiple Windows package managers, including: `winget`, `chocolatey`, `scoop`, `pip`, `npm` and `.NET Tool`.
@@ -44,7 +104,6 @@ As of `v4.1.3`, the Auto-Updater functions as expected.
  - `WinUI` interface, matching the native Fluent design language of Windows 11.
  - The system tray icon will also show the available updates and installed packages, to efficiently update a program or remove a package from your system.
  - Easily customize how and where packages are installed. Select different installation options and switches for each package. Install an older version or forcibly install a `32-bit` architecture.
- - Share packages with your friends using generated package links.
  - Export custom lists of packages to then import them to another machine and install those packages with previously specified custom installation parameters. Setting up machines or configuring a specific software setup has never been easier.
  - Backup your packages to a local file to easily recover your setup when migrating to a new machine.
 
@@ -60,12 +119,11 @@ As of `v4.1.3`, the Auto-Updater functions as expected.
 ❌: Unsupported by the package manager<br>
 <br>
 
-# Translating UniGetUI
-Devolutions switched to AI translations for UniGetUI in March 2026. As this fork is based on a commit from March 2026, it may include some of those AI translations, though I have not verified this. Please see [this GitHub discussion](https://github.com/Devolutions/UniGetUI/discussions/4510) for more info. I will not be updating any of the translations except English.
+# FluentUpdater Translations
+Devolutions switched to AI translations for UniGetUI in March 2026. As this fork is based on a commit from March 2026, it may include some of those AI translations, though I have not verified this. Please see [this GitHub discussion](https://github.com/Devolutions/UniGetUI/discussions/4510) for more info. Due to various  changes in FluentUpdater, translations may fall back to English in more cases than in UniGetUI, however the supported language list is unchanged otherwise.
 
-## Currently Supported languages
-<!-- Autogenerated translations -->
-| Language | Translated | Translator(s) |
+## Supported languages
+| Language | Translated* | Translator(s) |
 | :-- | :-- | --- |
 | <img src='https://flagcdn.com/af.svg' width=20> &nbsp; Afrikaans - Afrikaans | 86% | Hendrik Bezuidenhout |
 | <img src='https://flagcdn.com/sa.svg' width=20> &nbsp; Arabic - عربي‎ | 90% | [Abdu11ahAS](https://github.com/Abdu11ahAS), [Abdullah-Dev115](https://github.com/Abdullah-Dev115), [AbdullahAlousi](https://github.com/AbdullahAlousi), [bassuny3003](https://github.com/bassuny3003), [DaRandomCube](https://github.com/DaRandomCube), [FancyCookin](https://github.com/FancyCookin), [IFrxo](https://github.com/IFrxo), [mo9a7i](https://github.com/mo9a7i) |
@@ -122,11 +180,8 @@ Devolutions switched to AI translations for UniGetUI in March 2026. As this fork
 | <img src='https://flagcdn.com/cn.svg' width=20> &nbsp; Simplified Chinese (China) | 100% | Aaron Liu, adfnekc, [Ardenet](https://github.com/Ardenet), [arthurfsy2](https://github.com/arthurfsy2), [bai0012](https://github.com/bai0012), BUGP Association, ciaran, CnYeSheng, Cololi, [dongfengweixiao](https://github.com/dongfengweixiao), [enKl03B](https://github.com/enKl03B), [seanyu0](https://github.com/seanyu0), [Sigechaishijie](https://github.com/Sigechaishijie), [SpaceTimee](https://github.com/SpaceTimee), [xiaopangju](https://github.com/xiaopangju), Yisme |
 | <img src='https://flagcdn.com/tw.svg' width=20> &nbsp; Traditional Chinese (Taiwan) | 100% | Aaron Liu, [CnYeSheng](https://github.com/CnYeSheng), Cololi, [enKl03B](https://github.com/enKl03B), [Henryliu880922](https://github.com/Henryliu880922), [MINAX2U](https://github.com/MINAX2U), [StarsShine11904](https://github.com/StarsShine11904), [yrctw](https://github.com/yrctw) |
 
-Information correct as of: Fri, 27 Feb 2026.
-<!-- END Autogenerated translations -->
+*Percentages based on original UniGetUI translations, and are lower for FluentUpdater.
 
-# Contributions
-UniGetUI was created by Martí Climent and is now maintained by Devolutions, with contributions from the community. Without them, UniGetUI wouldn't be possible.
 # Screenshots
  
 ![image](media/UniGetUI_1.png)
@@ -145,13 +200,11 @@ UniGetUI was created by Martí Climent and is now maintained by Devolutions, wit
 
 ![image](media/UniGetUI_8.png)
 
-![image](media/UniGetUI_9.png)
-
 # FAQs
 
 **Q: I am unable to install or upgrade a specific Winget package! What should I do?**<br>
 
-A: This is likely an issue with Winget rather than UniGetUI. 
+A: This is likely an issue with Winget rather than FluentUpdater. 
 
 Please check if it's possible to install/upgrade the package through PowerShell or the Command Prompt by using the commands `winget upgrade` or `winget install`, depending on the situation (for example: `winget upgrade --id Microsoft.PowerToys`). 
 
@@ -167,19 +220,19 @@ For more details, see this issue: https://github.com/microsoft/winget-cli/issues
 
 #
 
-**Q: My antivirus is telling me that UniGetUI is a virus! / My browser is blocking the download of UniGetUI!**<br>
+**Q: My antivirus is telling me that FluentUpdater is a virus! / My browser is blocking the download of FluentUpdater!**<br>
 
-A: A common reason apps (i.e., executables) get blocked and/or detected as a virus — even when there's nothing malicious about them, like in the case of UniGetUI — is because a relatively large amount of people are not using them.
+A: A common reason apps (i.e., executables) get blocked and/or detected as a virus — even when there's nothing malicious about them, like in the case of FluentUpdater — is because a relatively large amount of people are not using them.
 
 Combine that with the fact that you might be downloading something recently released, and blocking unknown apps is in many cases a good precaution to take to prevent actual malware.
 
-Since UniGetUI is open source and safe to use, whitelist the app within your antivirus product.<br>
+Since FluentUpdater is open source and safe to use, whitelist the app within your antivirus product.<br>
 
 #
 
 **Q: Are Winget/Scoop packages safe?**<br>
 
-A: UniGetUI, Microsoft, and Scoop aren't responsible for the packages available for download, which are provided by third parties and can theoretically be compromised.
+A: FluentUpdater, Microsoft, and Scoop aren't responsible for the packages available for download, which are provided by third parties and can theoretically be compromised.
 
 Microsoft has implemented a few checks for the software available on Winget to mitigate the risks of downloading malware. Even so, it's recommended that you only download software from trusted publishers. You may wish to ensure you have some kind of real-time antivirus on your machine.
 

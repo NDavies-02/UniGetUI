@@ -195,19 +195,20 @@ public static class CLIHandler
             foreach (string path in BasePaths)
             {
                 foreach (
-                    string old_wingetui_icon in new[]
+                    string old_icon in new[]
                     {
                         "WingetUI.lnk",
                         "WingetUI .lnk",
                         "UniGetUI (formerly WingetUI) .lnk",
                         "UniGetUI (formerly WingetUI).lnk",
+                        "UniGetUI.lnk",
                     }
                 )
                 {
                     try
                     {
-                        string old_file = Path.Join(path, old_wingetui_icon);
-                        string new_file = Path.Join(path, "UniGetUI.lnk");
+                        string old_file = Path.Join(path, old_icon);
+                        string new_file = Path.Join(path, "FluentUpdater.lnk");
                         if (!File.Exists(old_file))
                         {
                             continue;
@@ -231,7 +232,7 @@ public static class CLIHandler
                     catch (Exception ex)
                     {
                         Logger.Warn(
-                            $"An error occurred while migrating the shortcut {Path.Join(path, old_wingetui_icon)}"
+                            $"An error occurred while migrating the shortcut {Path.Join(path, old_icon)}"
                         );
                         Logger.Warn(ex);
                     }
