@@ -546,7 +546,6 @@ namespace UniGetUI.Interface.Dialogs
             if (PackageHasScreenshots)
             {
                 PackageHasScreenshots = true;
-                IconsExtraBanner.Visibility = Visibility.Visible;
                 ScreenshotsCarroussel.Items.Clear();
                 foreach (Uri image in screenshots)
                 {
