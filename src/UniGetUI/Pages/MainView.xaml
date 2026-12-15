@@ -83,8 +83,8 @@
         />
         <MenuFlyoutSeparator />
         <widgets:BetterMenuItem
-          Name="CancellAllOps"
-          Click="CancellAllOps_Click"
+          Name="CancelAllOps"
+          Click="CancelAllOps_Click"
           IconName="Cross"
           Text="Cancel all operations"
         />

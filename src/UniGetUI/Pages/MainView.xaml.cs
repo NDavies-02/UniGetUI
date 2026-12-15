@@ -474,7 +474,7 @@ namespace UniGetUI.Interface
             }
         }
 
-        private void CancellAllOps_Click(object sender, RoutedEventArgs e)
+        private void CancelAllOps_Click(object sender, RoutedEventArgs e)
         {
             foreach (var widget in MainApp.Operations._operationList)
             {

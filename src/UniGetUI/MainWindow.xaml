@@ -44,7 +44,7 @@
         <AutoSuggestBox
           x:Name="GlobalSearchBox"
           Width="400"
-          Height="32"
+          Height="36"
           BorderBrush="{ThemeResource ButtonBorderBrush}"
           HorizontalAlignment="Stretch"
           x:FieldModifier="public"
