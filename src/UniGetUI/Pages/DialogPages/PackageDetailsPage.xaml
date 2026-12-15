@@ -171,7 +171,12 @@
         </Grid>
 
         <!--  Screenshots  -->
-        <StackPanel Name="ScreenshotsPanel" Orientation="Vertical" Spacing="8">
+        <StackPanel
+          Name="ScreenshotsPanel"
+          Orientation="Vertical"
+          Spacing="8"
+          Visibility="Collapsed"
+        >
           <FlipView Name="ScreenshotsCarroussel" CornerRadius="8">
             <FlipView.Items>
               <FlipViewItem>
