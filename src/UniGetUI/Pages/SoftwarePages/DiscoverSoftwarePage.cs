@@ -12,7 +12,6 @@ using UniGetUI.PackageEngine.Enums;
 using UniGetUI.PackageEngine.Interfaces;
 using UniGetUI.PackageEngine.PackageLoader;
 using UniGetUI.Pages.DialogPages;
-using Windows.System;
 using Windows.UI.Text;
 
 namespace UniGetUI.Interface.SoftwarePages
@@ -57,15 +56,6 @@ namespace UniGetUI.Interface.SoftwarePages
         {
             InstantSearchCheckbox.IsEnabled = false;
             InstantSearchCheckbox.Visibility = Visibility.Collapsed;
-
-            MegaFindButton.Click += Event_SearchPackages;
-            MegaQueryBlock.KeyUp += (s, e) =>
-            {
-                if (e.Key == VirtualKey.Enter)
-                {
-                    Event_SearchPackages(s, e);
-                }
-            };
         }
 
         public override void SearchBox_QuerySubmitted(
