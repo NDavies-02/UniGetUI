@@ -43,7 +43,6 @@ namespace UniGetUI.PackageEngine.Managers.VcpkgManager
                 CanRunAsAdmin = true,
                 SupportsCustomSources = true,
                 CanListDependencies = true,
-                SerializesOperations = true,
                 SupportsProxy = ProxySupport.No,
                 SupportsProxyAuth = false,
             };
