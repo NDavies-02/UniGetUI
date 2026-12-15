@@ -1073,7 +1073,7 @@ namespace UniGetUI.Interface
                         FilteredPackages.Count
                         
                     )
-                    + CoreTools.Translate(" {0} packages selected", selected);
+                    + CoreTools.Translate(" {0} package(s) selected", selected);
 
                 if (SHOW_LAST_CHECKED_TIME)
                     r +=
