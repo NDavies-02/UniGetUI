@@ -239,7 +239,7 @@ namespace UniGetUI.Interface
             _currentSubtitle += line;
             _currentSubtitlePxLength = _currentSubtitle.Length * 4;
             string subtitle = _currentSubtitle.TrimStart();
-            Title = "FluentUpdater " + subtitle;
+            Title = "FluentUpdater" + subtitle;
             TitleBar.Subtitle = subtitleCollapsed is true ? "" : subtitle;
         }
 
