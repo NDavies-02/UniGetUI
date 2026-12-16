@@ -359,7 +359,7 @@ namespace UniGetUI
                 var i = await Task.Run(() => IntegrityTester.CheckIntegrity(allowRetry: true));
                 if (!i.Passed && !Settings.Get(Settings.K.DisableIntegrityChecks))
                 {
-                    _ = DialogHelper.ShowIntegrityResult();
+                    Logger.Error("Integrity check failed. This may be due to deleted language files (such as after using the FluentUpdater Clean and Migrate Tool), and can normally be ignored safely when you are certain the application was installed from the GitHub repository.");
                 }
             }
             catch (Exception e)
