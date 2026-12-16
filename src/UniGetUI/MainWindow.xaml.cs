@@ -238,8 +238,9 @@ namespace UniGetUI.Interface
                 _currentSubtitle += " - ";
             _currentSubtitle += line;
             _currentSubtitlePxLength = _currentSubtitle.Length * 4;
-            Title = "FluentUpdater" + _currentSubtitle;
-            TitleBar.Subtitle = subtitleCollapsed is true ? "" : _currentSubtitle;
+            string subtitle = _currentSubtitle.TrimStart();
+            Title = "FluentUpdater " + subtitle;
+            TitleBar.Subtitle = subtitleCollapsed is true ? "" : subtitle;
         }
 
         public void HandleNotificationActivation(AppNotificationActivatedEventArgs args)
@@ -1072,7 +1073,7 @@ namespace UniGetUI.Interface
                 && TitleBar.ActualWidth > (HIDE_TITLE_LIMIT + _currentSubtitlePxLength)
             )
             {
-                TitleBar.Subtitle = _currentSubtitle;
+                TitleBar.Subtitle = _currentSubtitle.TrimStart();
                 GlobalSearchBox.Width = MAX_SEARCHBOX_W;
                 subtitleCollapsed = false;
             }
