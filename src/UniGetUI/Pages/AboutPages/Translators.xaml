@@ -59,15 +59,6 @@
                 VerticalAlignment="Center"
                 Text="{x:Bind Name}"
               />
-              <HyperlinkButton
-                Grid.Column="3"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Center"
-                NavigateUri="{x:Bind GitHubUrl}"
-                Visibility="{x:Bind HasGitHubProfile}"
-              >
-                <TextBlock Text="GitHub" />
-              </HyperlinkButton>
             </Grid>
           </DataTemplate>
         </ListView.ItemTemplate>
