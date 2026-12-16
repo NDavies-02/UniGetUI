@@ -284,7 +284,7 @@ namespace UniGetUI.Interface
             // Load UI
             InitializeComponent();
             SearchPromptText.Text = CoreTools.Translate(
-                "Use the titlebar searchbox to find packages"
+                "Use the title bar search box to search for packages"
             );
 
             // Selection of grid view mode
