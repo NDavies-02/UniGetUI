@@ -103,7 +103,7 @@ public abstract class AbstractProcessOperation : AbstractOperation
         Line($" - Arguments: \"{process.StartInfo.Arguments.Trim()}\"", LineType.VerboseDetails);
         Line($"Start Time: \"{DateTime.Now}\"", LineType.VerboseDetails);
         Line(
-            "If UniGetUI.exe is not elevated and GSudo is unavailable, this operation may fail.",
+            "If FluentUpdater is not elevated and GSudo is unavailable, this operation may fail.",
             LineType.VerboseDetails
         );
 
