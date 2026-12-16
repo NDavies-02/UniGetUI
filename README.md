@@ -26,9 +26,9 @@ With `FluentUpdater` you can discover, install, update, and uninstall software f
  - [Command-line Arguments](cli-arguments.md)
 
 ## Project stewardship
-This project started as a fork of UniGetUI `v2026.1.1`, based on the final commit prior to Devolutions adding the Avalonia UI framework. The goal of this fork is to maintain the native WinUI 3 interface, with selected fixes and changes coming from upstream, as well as subjective improvements to interface elements.
+This project started as a fork of UniGetUI `v2026.1.1`, based on the final commit prior to Devolutions adding the Avalonia UI framework, before later detaching into a standalone project. The goal of FluentUpdater is to maintain the native WinUI 3 interface, with selected fixes and changes from upstream, as well as subjective improvements to interface elements.
 
-Credits for the original UniGetUI project go to Martí Climent and Devolutions. Prior to v6.0.0, this project retained the UniGetUI name, but has since been renamed to FluentUpdater to distinguish it from the upstream project. The original UniGetUI project can be found [here](https://github.com/Devolutions/UniGetUI).
+Credits for the original UniGetUI project go to Martí Climent and Devolutions. Prior to v6.0.0, this project retained the UniGetUI name, but has since been renamed to FluentUpdater to distinguish it from the original software. The original UniGetUI project can be found [here](https://github.com/Devolutions/UniGetUI).
 
 ## OS Compatibility
 FluentUpdater supports Windows 10 and 11 for both `x64` and `arm64` architectures. Unlike UniGetUI, cross-platform support is out of scope in order to retain WinUI 3. 
