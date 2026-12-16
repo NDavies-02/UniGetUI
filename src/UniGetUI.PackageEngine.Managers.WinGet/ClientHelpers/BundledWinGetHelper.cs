@@ -46,7 +46,7 @@ internal sealed class BundledWinGetHelper : IWinGetManagerHelper
         {
             string WinGetTemp = Path.Join(Path.GetTempPath(), "UniGetUI", "ElevatedWinGetTemp");
             logger.AddToStdErr(
-                $"[WARN] Redirecting %TEMP% folder to {WinGetTemp}, since UniGetUI was run as admin"
+                $"[WARN] Redirecting %TEMP% folder to {WinGetTemp}, since FluentUpdater was run as admin"
             );
             p.StartInfo.Environment["TEMP"] = WinGetTemp;
             p.StartInfo.Environment["TMP"] = WinGetTemp;

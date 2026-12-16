@@ -26,7 +26,7 @@
         Click="General"
         Icon="settings"
         Text="General"
-        UnderText="Language, FluentUpdater app updates, backup and restore your settings"
+        UnderText="Language, FluentUpdater updates, backup and restore your settings"
       />
         
       <UserControl Height="16" />
@@ -37,7 +37,7 @@
         CornerRadius="8"
         Icon="interactive"
         Text="User interface"
-        UnderText="Theme, system tray, package lists"
+        UnderText="Theme, system tray, and package lists"
       />
         
        <UserControl Height="16" />
@@ -48,7 +48,7 @@
         CornerRadius="8"
         Icon="megaphone"
         Text="Notifications"
-        UnderText="Event-based notifications"
+        UnderText="Configure enabled notification types"
       />
 
       <UserControl Height="16" />
@@ -69,7 +69,7 @@
         CornerRadius="0,0,8,8"
         Icon="update"
         Text="Package updates"
-        UnderText="Package update check frequency, automatic install of package updates"
+        UnderText="Package update check frequency and automatic install of package updates"
       />
 
       <UserControl Height="16" />
@@ -91,7 +91,7 @@
         CornerRadius="8"
         Icon="Search"
         Text="Package manager configuration"
-        UnderText="Enable and disable package managers, change default installation options"
+        UnderText="Enable/disable package managers and change default installation options"
       >
         <widgets:SettingsPageButton.HeaderIcon>
           <FontIcon FontSize="12" Glyph="&#xE835;" />
@@ -121,7 +121,7 @@
         CornerRadius="8"
         Icon="uac"
         Text="Operational restrictions"
-        UnderText="Package operation/manager restrictions, package bundle restrictions"
+        UnderText="Package operation/manager restrictions and package bundle restrictions"
       />
 
        <UserControl Height="16" />
@@ -132,7 +132,7 @@
         CornerRadius="8"
         Icon="experimental"
         Text="Advanced"
-        UnderText="Recommended for advanced users only"
+        UnderText="Additional options"
       />
 
         <UserControl Height="16" />
