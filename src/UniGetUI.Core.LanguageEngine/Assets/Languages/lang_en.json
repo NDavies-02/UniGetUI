@@ -1005,7 +1005,7 @@
     "update(verb)": "update",
     "updated": "updated",
     "updating": "updating",
-    "version {0}": " | v{0}",
+    "version {0}": "| v{0}",
     "{0} Install options are currently locked because {0} follows the default install options.": "{0} Install options are currently locked because {0} follows the default install options.",
     "{0} Uninstallation": "{0} Uninstallation",
     "{0} aborted": "{0} aborted",
