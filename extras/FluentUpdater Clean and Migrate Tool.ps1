@@ -1,7 +1,7 @@
 # Check for admin rights
 $isAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 
-# First try to use Windows Terminal with PS7, otherwise use standard PowerShell 5.x window
+# First try to use Windows Terminal with PowerShell 7, otherwise use standard PowerShell 5.x window
 if (-not $isAdmin) {
     Write-Host "This script requires administrative rights. You will be prompted by User Account Control... " -ForegroundColor Cyan
     Start-Sleep -Seconds 5
@@ -170,7 +170,7 @@ $itemsToDelete = @(
 # 3. List targets and prompt confirmation
 $itemsToDelete | ForEach-Object { Write-Host " - $_" }
 Write-Host "`nThe above language files, legacy executables, installer, and cache files will be deleted." -ForegroundColor Red
-Write-Host "`nEnsure you have selected your preferred language in UniGetUI, and remove the corresponding folder and .json file from the script. English is retained by default." -ForegroundColor Red
+Write-Host "`nEnsure you have selected your preferred language in UniGetUI, and remove the corresponding folder and .json file from the script. Only English is retained by default." -ForegroundColor Red
 
 $confirmation = Read-Host "`nType 'YES' to permanently delete these items (case-sensitive, any other input will cancel)."
 if ($confirmation -cne "YES") {
