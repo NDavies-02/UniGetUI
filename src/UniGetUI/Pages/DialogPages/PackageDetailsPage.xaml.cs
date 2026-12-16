@@ -543,10 +543,11 @@ namespace UniGetUI.Interface.Dialogs
         {
             IReadOnlyList<Uri> screenshots = await Task.Run(Package.GetScreenshots);
             PackageHasScreenshots = screenshots.Any();
+            ScreenshotsPanel.Visibility = PackageHasScreenshots
+                ? Visibility.Visible
+                : Visibility.Collapsed;
             if (PackageHasScreenshots)
             {
-                PackageHasScreenshots = true;
-                IconsExtraBanner.Visibility = Visibility.Visible;
                 ScreenshotsCarroussel.Items.Clear();
                 foreach (Uri image in screenshots)
                 {

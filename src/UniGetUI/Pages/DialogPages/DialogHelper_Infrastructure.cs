@@ -289,7 +289,7 @@ public static partial class DialogHelper
 
         string installerPath = Path.Join(
             CoreData.UniGetUIExecutableDirectory,
-            "UniGetUI.Installer.exe"
+            "FluentUpdater.Installer.exe"
         );
         if (File.Exists(installerPath))
         {

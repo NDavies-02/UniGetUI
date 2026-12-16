@@ -58,9 +58,7 @@ public abstract class BasePkgOperationHelper : IPackageOperationHelper
             )
         )
         {
-            Logger.Warn(
-                "Elevator [or GSudo] UAC prompt was canceled, not showing error message..."
-            );
+            Logger.Warn("GSudo UAC prompt was canceled, not showing error message...");
             return OperationVeredict.Canceled;
         }
 

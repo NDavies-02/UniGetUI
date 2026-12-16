@@ -283,6 +283,9 @@ namespace UniGetUI.Interface
 
             // Load UI
             InitializeComponent();
+            SearchPromptText.Text = CoreTools.Translate(
+                "Use the title bar search box to search for packages"
+            );
 
             // Selection of grid view mode
             int viewMode = Settings.GetDictionaryItem<string, int>(
@@ -332,26 +335,6 @@ namespace UniGetUI.Interface
             ReloadButton.Click += async (_, _) => await LoadPackages();
             ReloadButton.Visibility = DISABLE_RELOAD ? Visibility.Collapsed : Visibility.Visible;
 
-            // Handle the Enter Pressed event on the MegaQueryBlock
-            MegaQueryBlock.KeyUp += (_, e) =>
-            {
-                if (e.Key != VirtualKey.Enter)
-                    return;
-
-                MegaQueryBlockGrid.Visibility = Visibility.Collapsed;
-                QueryBlock.Text = MegaQueryBlock.Text.Trim();
-                if (!DISABLE_FILTER_ON_QUERY_CHANGE)
-                    FilterPackages(true);
-            };
-
-            // Hande the MegaQueryBlock search button click
-            MegaFindButton.Click += (_, _) =>
-            {
-                MegaQueryBlockGrid.Visibility = Visibility.Collapsed;
-                QueryBlock.Text = MegaQueryBlock.Text.Trim();
-                FilterPackages(true);
-            };
-
             // Handle when a source is clicked
             SourcesTreeView.Tapped += (_, e) =>
             {
@@ -392,12 +375,10 @@ namespace UniGetUI.Interface
             if (MEGA_QUERY_BOX_ENABLED)
             {
                 MegaQueryBlockGrid.Visibility = Visibility.Visible;
-                MegaQueryBlock.Focus(FocusState.Programmatic);
                 BackgroundText.Visibility = Visibility.Collapsed;
             }
 
             _searchPlaceholder = CoreTools.Translate("Search packages...");
-            MegaQueryBlock.PlaceholderText = _searchPlaceholder;
             InstantSearchCheckbox.IsChecked = !Settings.GetDictionaryItem<string, bool>(
                 Settings.K.DisableInstantSearch,
                 PAGE_NAME
@@ -1073,7 +1054,7 @@ namespace UniGetUI.Interface
                         FilteredPackages.Count
                         
                     )
-                    + CoreTools.Translate(" {0} packages selected", selected);
+                    + CoreTools.Translate(" {0} package(s) selected", selected);
 
                 if (SHOW_LAST_CHECKED_TIME)
                     r +=
@@ -1697,8 +1678,6 @@ namespace UniGetUI.Interface
                 ClearSourcesList();
                 WrappedPackages.Clear();
                 FilterPackages(true);
-                MegaQueryBlock.Focus(FocusState.Programmatic);
-                MegaQueryBlock.Text = "";
             }
         }
 

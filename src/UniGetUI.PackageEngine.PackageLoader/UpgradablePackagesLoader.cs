@@ -35,7 +35,7 @@ namespace UniGetUI.PackageEngine.PackageLoader
             if (package.VersionString == package.NewVersionString)
                 return false;
 
-            if (package.NewerVersionIsInstalled())
+                   if (package.NewerVersionIsInstalled())
                 return false;
 
             if (package.IsUpdateMinor() && (await package.GetInstallOptions()).SkipMinorUpdates)

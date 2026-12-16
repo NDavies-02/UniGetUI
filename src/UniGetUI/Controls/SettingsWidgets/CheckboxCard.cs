@@ -106,6 +106,7 @@ namespace UniGetUI.Interface.Widgets
             {
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(this, _textblock.Text);
                 Microsoft.UI.Xaml.Automation.AutomationProperties.SetLocalizedControlType(this, "grouping");
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(_checkbox, _textblock.Text);
             };
         }
 

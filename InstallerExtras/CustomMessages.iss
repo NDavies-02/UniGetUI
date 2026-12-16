@@ -9,7 +9,7 @@ RegInst=Perform a regular installation
 RegStartMmenuIcon=Create a shortcut on the Start menu
 RegDesktopIcon=Create a shortcut on the Desktop
 ChocoInstall=Install Chocolatey (for the current user only)
-PackageBundleName=UniGetUI package bundle
+PackageBundleName=FluentUpdater package bundle
 
 ; Armenian
 Armenian.InstallType=Տեղադրման տեսակը
@@ -19,7 +19,7 @@ Armenian.RegInst=Կատարել սովորական տեղադրում
 Armenian.RegStartMmenuIcon=Ստեղծեք դյուրանցում Start ընտրացանկում
 Armenian.RegDesktopIcon=Ստեղծեք դյուրանցում աշխատասեղանի վրա
 Armenian.ChocoInstall=Ինստալացնել Chocolatey (for the current user only)
-Armenian.PackageBundleName=UniGetUI փաթեթի փաթեթ
+Armenian.PackageBundleName=FluentUpdater փաթեթի փաթեթ
 
 ; BrazilianPortuguese
 BrazilianPortuguese.InstallType=Tipo de instalação
@@ -29,7 +29,7 @@ BrazilianPortuguese.RegInst=Realizar uma instalação regular
 BrazilianPortuguese.RegStartMmenuIcon=Criar um atalho no menu Iniciar
 BrazilianPortuguese.RegDesktopIcon=Criar um atalho na área de trabalh
 BrazilianPortuguese.ChocoInstall=Instalar Chocolatey (for the current user only)
-BrazilianPortuguese.PackageBundleName=Coleção de pacotes UniGetUI
+BrazilianPortuguese.PackageBundleName=Coleção de pacotes FluentUpdater
 
 ; Catalan
 Catalan.InstallType=Tipus d'instal·lació
@@ -39,7 +39,7 @@ Catalan.RegInst=Feu una instal·lació regular
 Catalan.RegStartMmenuIcon=Creeu una drecera al menú Inici
 Catalan.RegDesktopIcon=Creeu una drecera a l'Escriptori
 Catalan.ChocoInstall=Instal·lar el Chocolatey (només per a l'usuari actual)
-Catalan.PackageBundleName=Col·lecció de paquets de l'UniGetUI
+Catalan.PackageBundleName=Col·lecció de paquets de FluentUpdater
 
 ; Corsican
 Corsican.InstallType=Tipu d'installazione
@@ -49,7 +49,7 @@ Corsican.RegInst=Eseguite una installazione regulare
 Corsican.RegStartMmenuIcon=Create una scorciatoia nant'à u menu Start
 Corsican.RegDesktopIcon=Create una scorciatoia nant'à u Desktop
 Corsican.ChocoInstall=Stallà Chocolatey (for the current user only)
-Corsican.PackageBundleName=Raccolta di pacchetti UniGetUI
+Corsican.PackageBundleName=Raccolta di pacchetti FluentUpdater
 
 ; Czech
 Czech.InstallType=Typ instalace
@@ -59,7 +59,7 @@ Czech.RegInst=Proveďte běžnou instalaci
 Czech.RegStartMmenuIcon=Vytvořte zástupce v nabídce Start
 Czech.RegDesktopIcon=Vytvořte zástupce na ploše
 Czech.ChocoInstall=Nainstalovat Chocolatey (for the current user only)
-Czech.PackageBundleName=Kolekce balíčků UniGetUI
+Czech.PackageBundleName=Kolekce balíčků FluentUpdater
 
 ; Danish
 Danish.InstallType=Installationstype
@@ -69,7 +69,7 @@ Danish.RegInst=Udfør en almindelig installation
 Danish.RegStartMmenuIcon=Opret en genvej på Start-menuen
 Danish.RegDesktopIcon=Opret en genvej på skrivebordet
 Danish.ChocoInstall=Installer Chocolatey (for the current user only)
-Danish.PackageBundleName=Samling af UniGetUI-pakker
+Danish.PackageBundleName=Samling af FluentUpdater-pakker
 
 ; Dutch
 Dutch.InstallType=Installatietype
@@ -79,7 +79,7 @@ Dutch.RegInst=Voer een normale installatie uit
 Dutch.RegStartMmenuIcon=Maak een snelkoppeling in het Startmenu
 Dutch.RegDesktopIcon=Maak een snelkoppeling op het bureaublad
 Dutch.ChocoInstall=Installeer Chocolatey (for the current user only)
-Dutch.PackageBundleName=Verzameling UniGetUI-pakketten
+Dutch.PackageBundleName=Verzameling FluentUpdater-pakketten
 
 ; Finnish
 Finnish.InstallType=Asennustyyppi
@@ -89,7 +89,7 @@ Finnish.RegInst=Suorita tavallinen asennus
 Finnish.RegStartMmenuIcon=Luo pikakuvake Käynnistä-valikkoon
 Finnish.RegDesktopIcon=Luo pikakuvake työpöydälle
 Finnish.ChocoInstall=Asenna Chocolatey (for the current user only)
-Finnish.PackageBundleName=Kokoelma UniGetUI-paketteja
+Finnish.PackageBundleName=Kokoelma FluentUpdater-paketteja
 
 ; French
 French.InstallType=Type d'installation
@@ -99,7 +99,7 @@ French.RegInst=Effectuer une installation normale
 French.RegStartMmenuIcon=Créer un raccourci dans le menu Démarrer
 French.RegDesktopIcon=Créer un raccourci sur le bureau
 French.ChocoInstall=Installer Chocolatey (for the current user only)
-French.PackageBundleName=Collection de packages UniGetUI
+French.PackageBundleName=Collection de packages FluentUpdater
 
 ; German
 German.InstallType=Installationstyp
@@ -109,7 +109,7 @@ German.RegInst=Führe eine normale Installation durch
 German.RegStartMmenuIcon=Erstelle eine Verknüpfung im Startmenü
 German.RegDesktopIcon=Erstelle eine Verknüpfung auf dem Desktop
 German.ChocoInstall=Chocolatey installieren (for the current user only)
-German.PackageBundleName=Sammlung von UniGetUI-Paketen
+German.PackageBundleName=Sammlung von FluentUpdater-Paketen
 
 ; Hebrew
 Hebrew.InstallType=סוג התקנה
@@ -119,7 +119,7 @@ Hebrew.RegInst=בצע התקנה רגילה
 Hebrew.RegStartMmenuIcon=צור קיצור דרך בתפריט התחל
 Hebrew.RegDesktopIcon=צור קיצור דרך בשולחן העבודה
 Hebrew.ChocoInstall=להתקין את Chocolatey (for the current user only)
-Hebrew.PackageBundleName=אוסף חבילות UniGetUI
+Hebrew.PackageBundleName=אוסף חבילות FluentUpdater
 
 ; Icelandic
 ;Icelandic.InstallType=Uppsetningargerð
@@ -129,7 +129,7 @@ Hebrew.PackageBundleName=אוסף חבילות UniGetUI
 ;Icelandic.RegStartMmenuIcon=Búa til flýtileið á Start valmyndinni
 ;Icelandic.RegDesktopIcon=Búa til flýtileið á skjáborðinu
 ;Icelandic.ChocoInstall=Setja upp Chocolatey (for the current user only)
-;Icelandic.PackageBundleName=Safn af UniGetUI pakka
+;Icelandic.PackageBundleName=Safn af FluentUpdater pakka
 
 ; Italian
 Italian.InstallType=Tipo di installazione
@@ -139,7 +139,7 @@ Italian.RegInst=Esegui installazione normale
 Italian.RegStartMmenuIcon=Crea una scorciatoia nel menu Start
 Italian.RegDesktopIcon=Crea una scorciatoia sul Desktop
 Italian.ChocoInstall=Installa Chocolatey (for the current user only)
-Italian.PackageBundleName=Raccolta di pacchetti UniGetUI
+Italian.PackageBundleName=Raccolta di pacchetti FluentUpdater
 
 ; Japanese
 Japanese.InstallType=インストールの種類
@@ -149,7 +149,7 @@ Japanese.RegInst=通常のインストールを実行します
 Japanese.RegStartMmenuIcon=スタート メニューにショートカットを作成する
 Japanese.RegDesktopIcon=デスクトップにショートカットを作成する
 Japanese.ChocoInstall=Chocolatey をインストールする (for the current user only)
-Japanese.PackageBundleName=UniGetUI パッケージのコレクション
+Japanese.PackageBundleName=FluentUpdater パッケージのコレクション
 
 ; Korean
 Korean.InstallType=설치 유형
@@ -159,7 +159,7 @@ Korean.RegInst=일반 설치 수행
 Korean.RegStartMmenuIcon=시작 메뉴에 바로가기 만들기
 Korean.RegDesktopIcon=바탕화면에 바로가기 생성
 Korean.ChocoInstall=초콜릿 설치 (for the current user only)
-Korean.PackageBundleName=UniGetUI 패키지 컬렉션
+Korean.PackageBundleName=FluentUpdater 패키지 컬렉션
 
 ; Norwegian
 Norwegian.InstallType=Installasjonstype
@@ -169,7 +169,7 @@ Norwegian.RegInst=Utfør en vanlig installasjon
 Norwegian.RegStartMmenuIcon=Lag en snarvei på Start-menyen
 Norwegian.RegDesktopIcon=Lag en snarvei på skrivebordet
 Norwegian.ChocoInstall=Installer Chocolatey (for the current user only)
-Norwegian.PackageBundleName=Samling av UniGetUI-pakker
+Norwegian.PackageBundleName=Samling av FluentUpdater-pakker
 
 ; Polish
 Polish.InstallType=Typ instalacji
@@ -179,7 +179,7 @@ Polish.RegInst=Przeprowadź zwykłą instalację
 Polish.RegStartMmenuIcon=Utwórz skrót w menu Start
 Polish.RegDesktopIcon=Utwórz skrót na pulpicie
 Polish.ChocoInstall=Zainstaluj Chocolatey (for the current user only)
-Polish.PackageBundleName=Kolekcja pakietów UniGetUI
+Polish.PackageBundleName=Kolekcja pakietów FluentUpdater
 
 ; Portuguese
 Portuguese.InstallType=Tipo de instalação
@@ -189,7 +189,7 @@ Portuguese.RegInst=Execute uma instalação regular
 Portuguese.RegStartMmenuIcon=Criar um atalho no menu Iniciar
 Portuguese.RegDesktopIcon=Criar um atalho na área de trabalho
 Portuguese.ChocoInstall=Instalar o Chocolatey (for the current user only)
-Portuguese.PackageBundleName=Coleção de pacotes UniGetUI
+Portuguese.PackageBundleName=Coleção de pacotes FluentUpdater
 
 ; Russian
 Russian.InstallType=Тип установки
@@ -209,7 +209,7 @@ Slovenian.RegInst=Izvedite običajno namestitev
 Slovenian.RegStartMmenuIcon=Ustvarite bližnjico v meniju Start
 Slovenian.RegDesktopIcon=Ustvarite bližnjico na namizju
 Slovenian.ChocoInstall=Namesti Chocolatey (for the current user only)
-Slovenian.PackageBundleName=Коллекция пакетов UniGetUI
+Slovenian.PackageBundleName=Коллекция пакетов FluentUpdater
 
 ; Spanish
 Spanish.InstallType=Tipo de instalación
@@ -219,7 +219,7 @@ Spanish.RegInst=Realizar una instalación regular
 Spanish.RegStartMmenuIcon=Crear un acceso directo en el menú Inicio
 Spanish.RegDesktopIcon=Crear un atajo en el escritorio
 Spanish.ChocoInstall=Instalar Chocolatey (solo para el usuario actual)
-Spanish.PackageBundleName=Coleción de paquetes del UniGetUI
+Spanish.PackageBundleName=Coleción de paquetes del FluentUpdater
 
 ; Turkish
 Turkish.InstallType=Yükleme türü
@@ -229,7 +229,7 @@ Turkish.RegInst=Normal bir kurulum gerçekleştir
 Turkish.RegStartMmenuIcon=Başlat menüsünde bir kısayol oluştur
 Turkish.RegDesktopIcon=Masaüstünde bir kısayol oluştur
 Turkish.ChocoInstall=Chocolatey'i yükleyin (for the current user only)
-Turkish.PackageBundleName=UniGetUI paketlerinin toplanması
+Turkish.PackageBundleName=FluentUpdater paketlerinin toplanması
 
 ; Ukrainian
 Ukrainian.InstallType=Тип інсталяції
@@ -239,4 +239,4 @@ Ukrainian.RegInst=Виконайте звичайну установку
 Ukrainian.RegStartMmenuIcon=Створити ярлик у меню «Пуск».
 Ukrainian.RegDesktopIcon=Створити ярлик на робочому столі
 Ukrainian.ChocoInstall=Встановити Chocolatey (for the current user only)
-Ukrainian.PackageBundleName=Колекція пакетів UniGetUI
+Ukrainian.PackageBundleName=Колекція пакетів FluentUpdater

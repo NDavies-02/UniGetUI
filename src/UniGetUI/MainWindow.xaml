@@ -7,7 +7,7 @@
   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
   xmlns:widgets="using:UniGetUI.Interface.Widgets"
-  Title="UniGetUI"
+  Title="FluentUpdater"
   mc:Ignorable="d"
 >
   <Window.SystemBackdrop>
@@ -25,13 +25,14 @@
 
     <TitleBar
       x:Name="TitleBar"
-      Title="UniGetUI"
+      Title="FluentUpdater"
       Grid.Row="0"
       Margin="0,0,0,-4"
       HorizontalContentAlignment="Center"
       BackRequested="TitleBar_OnBackRequested"
       IsBackButtonVisible="False"
       IsPaneToggleButtonVisible="True"
+      IsTabStop="False"
       PaneToggleRequested="TitleBar_PaneToggleRequested"
       SizeChanged="TitleBar_SizeChanged"
       Visibility="Collapsed"
@@ -43,7 +44,7 @@
         <AutoSuggestBox
           x:Name="GlobalSearchBox"
           Width="400"
-          Height="32"
+          Height="36"
           BorderBrush="{ThemeResource ButtonBorderBrush}"
           HorizontalAlignment="Stretch"
           x:FieldModifier="public"
@@ -103,7 +104,11 @@
       />
     </StackPanel>
     <Frame Name="MainContentFrame" Grid.Row="2">
-      <Grid Background="{StaticResource ProgressBarBorderThemeBrush}" Visibility="Visible">
+      <Grid
+        AutomationProperties.Name="Loading screen"
+        Background="{StaticResource ProgressBarBorderThemeBrush}"
+        Visibility="Visible"
+      >
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="Auto" />
@@ -170,16 +175,9 @@
                 VerticalAlignment="Center"
                 FontFamily="Segoe UI Variable Display"
                 FontSize="90"
-                FontWeight="ExtraBlack"
+                FontWeight="SemiBold"
                 HorizontalTextAlignment="Right"
-                Text="UniGetUI"
-              />
-              <widgets:TranslatedTextBlock
-                HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                FontFamily="Segoe UI Variable"
-                FontSize="20"
-                Text="Package management made easy"
+                Text="FluentUpdater"
               />
             </StackPanel>
           </Border>

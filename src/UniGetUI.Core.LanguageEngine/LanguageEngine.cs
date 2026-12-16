@@ -228,7 +228,7 @@ namespace UniGetUI.Core.Language
                     return "UniGetUI (" + formerly + ")";
                 }
 
-                return "UniGetUI (formerly WingetUI)";
+                return "FluentUpdater";
             }
 
             if (key == "Formerly known as WingetUI")
@@ -243,10 +243,10 @@ namespace UniGetUI.Core.Language
 
             if (MainLangDict.TryGetValue(key, out var value) && value != "")
             {
-                return value.Replace("WingetUI", "UniGetUI");
+                return value.Replace("WingetUI", "FluentUpdater");
             }
 
-            return key.Replace("WingetUI", "UniGetUI");
+            return key.Replace("WingetUI", "FluentUpdater");
         }
 
         public string Translate(string key, Dictionary<string, object?> dict)

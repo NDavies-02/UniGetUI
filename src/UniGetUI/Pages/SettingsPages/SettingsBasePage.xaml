@@ -46,6 +46,7 @@
         Name="BackButton"
         Width="36"
         Height="36"
+        AutomationProperties.Name="Back"
         Padding="6"
         VerticalAlignment="Center"
         Background="Transparent"

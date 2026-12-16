@@ -29,7 +29,6 @@ namespace UniGetUI.Core.Data
             { "vcpkg", "MIT" },
             // Other
             { "GSudo", "MIT" },
-            { "UniGetUI Elevator", "MIT" },
             { "Icons", "By Icons8" },
         };
 
@@ -91,10 +90,6 @@ namespace UniGetUI.Core.Data
             { "vcpkg", new Uri("https://github.com/microsoft/vcpkg/blob/master/LICENSE.txt") },
             // Other
             { "GSudo", new Uri("https://github.com/gerardog/gsudo/blob/master/LICENSE.txt") },
-            {
-                "UniGetUI Elevator",
-                new Uri("https://github.com/Devolutions/gsudo-distro/blob/master/LICENSE")
-            },
             { "Icons", new Uri("https://icons8.com/license") },
         };
 
@@ -131,7 +126,6 @@ namespace UniGetUI.Core.Data
             { "vcpkg", new Uri("https://github.com/microsoft/vcpkg") },
             // Other
             { "GSudo", new Uri("https://github.com/gerardog/gsudo/") },
-            { "UniGetUI Elevator", new Uri("https://github.com/Devolutions/gsudo-distro") },
             { "Icons", new Uri("https://icons8.com") },
         };
     }

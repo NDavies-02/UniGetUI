@@ -118,34 +118,28 @@ namespace UniGetUI.PackageEngine.Operations
                 exePath = GetBundledWinGetPath() ?? exePath;
             }
 
-            bool admin = false;
-            if (RequiresAdminRights())
+            bool admin = RequiresAdminRights();
+            bool useGSudo = admin && !CoreTools.IsAdministrator();
+            if (useGSudo)
             {
                 if (
                     Settings.Get(Settings.K.DoCacheAdminRights)
                     || Settings.Get(Settings.K.DoCacheAdminRightsForBatches)
                 )
                     RequestCachingOfUACPrompt();
-
-                if (IsWinGetManager(Source.Manager))
-                    RedirectWinGetTempFolder();
-
-                admin = true;
-                process.StartInfo.FileName = CoreData.ElevatorPath;
-                process.StartInfo.Arguments =
-                    $"\"{exePath}\" "
-                    + Source.Manager.Status.ExecutableCallArgs
-                    + " "
-                    + string.Join(" ", Source.Manager.SourcesHelper.GetAddSourceParameters(Source));
             }
-            else
-            {
-                process.StartInfo.FileName = exePath;
-                process.StartInfo.Arguments =
-                    Source.Manager.Status.ExecutableCallArgs
-                    + " "
-                    + string.Join(" ", Source.Manager.SourcesHelper.GetAddSourceParameters(Source));
-            }
+
+            if (admin && IsWinGetManager(Source.Manager))
+                RedirectWinGetTempFolder();
+
+            string operationArguments =
+                Source.Manager.Status.ExecutableCallArgs
+                + " "
+                + string.Join(" ", Source.Manager.SourcesHelper.GetAddSourceParameters(Source));
+            process.StartInfo.FileName = useGSudo ? CoreData.GSudoPath : exePath;
+            process.StartInfo.Arguments = useGSudo
+                ? $"\"{exePath}\" {operationArguments}"
+                : operationArguments;
 
             ApplyCapabilities(admin, false, false, null);
         }
@@ -223,40 +217,31 @@ namespace UniGetUI.PackageEngine.Operations
             {
                 exePath = GetBundledWinGetPath() ?? exePath;
             }
-            bool admin = false;
-            if (RequiresAdminRights())
+            bool admin = RequiresAdminRights();
+            bool useGSudo = admin && !CoreTools.IsAdministrator();
+            if (useGSudo)
             {
                 if (
                     Settings.Get(Settings.K.DoCacheAdminRights)
                     || Settings.Get(Settings.K.DoCacheAdminRightsForBatches)
                 )
                     RequestCachingOfUACPrompt();
-
-                if (IsWinGetManager(Source.Manager))
-                    RedirectWinGetTempFolder();
-
-                admin = true;
-                process.StartInfo.FileName = CoreData.ElevatorPath;
-                process.StartInfo.Arguments =
-                    $"\"{exePath}\" "
-                    + Source.Manager.Status.ExecutableCallArgs
-                    + " "
-                    + string.Join(
-                        " ",
-                        Source.Manager.SourcesHelper.GetRemoveSourceParameters(Source)
-                    );
             }
-            else
-            {
-                process.StartInfo.FileName = exePath;
-                process.StartInfo.Arguments =
-                    Source.Manager.Status.ExecutableCallArgs
-                    + " "
-                    + string.Join(
-                        " ",
-                        Source.Manager.SourcesHelper.GetRemoveSourceParameters(Source)
-                    );
-            }
+
+            if (admin && IsWinGetManager(Source.Manager))
+                RedirectWinGetTempFolder();
+
+            string operationArguments =
+                Source.Manager.Status.ExecutableCallArgs
+                + " "
+                + string.Join(
+                    " ",
+                    Source.Manager.SourcesHelper.GetRemoveSourceParameters(Source)
+                );
+            process.StartInfo.FileName = useGSudo ? CoreData.GSudoPath : exePath;
+            process.StartInfo.Arguments = useGSudo
+                ? $"\"{exePath}\" {operationArguments}"
+                : operationArguments;
             ApplyCapabilities(admin, false, false, null);
         }
 

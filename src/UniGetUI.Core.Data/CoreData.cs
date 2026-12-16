@@ -301,12 +301,12 @@ namespace UniGetUI.Core.Data
                 );
 
                 return OperatingSystem.IsWindows()
-                    ? Path.Join(UniGetUIExecutableDirectory, "UniGetUI.exe")
+                    ? Path.Join(UniGetUIExecutableDirectory, "FluentUpdater.exe")
                     : NormalizeExecutablePath(Path.Join(UniGetUIExecutableDirectory, "UniGetUI"));
             }
         }
 
-        public static string ElevatorPath = "";
+        public static string GSudoPath = "";
 
         /// <summary>
         /// This method will return the most appropriate data directory.

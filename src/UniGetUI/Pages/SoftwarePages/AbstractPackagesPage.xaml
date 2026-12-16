@@ -4,7 +4,6 @@
   xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
   xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
   xmlns:Toolkit="using:CommunityToolkit.WinUI.Controls"
-  xmlns:animatedvisuals="using:Microsoft.UI.Xaml.Controls.AnimatedVisuals"
   xmlns:animations="using:CommunityToolkit.WinUI.Animations"
   xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
   xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -46,6 +45,8 @@
           <CheckBox
             Grid.Row="0"
             Grid.Column="0"
+            AutomationProperties.AccessibilityView="Raw"
+            IsTabStop="False"
             VerticalAlignment="Center"
             IsChecked="{x:Bind IsChecked, Mode=TwoWay}"
           />
@@ -281,6 +282,8 @@
 
           <CheckBox
             Grid.Column="2"
+            AutomationProperties.AccessibilityView="Raw"
+            IsTabStop="False"
             Margin="1,-4,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
@@ -414,6 +417,8 @@
 
           <CheckBox
             Grid.Row="0"
+            AutomationProperties.AccessibilityView="Raw"
+            IsTabStop="False"
             Margin="1,-4,0,0"
             HorizontalAlignment="Left"
             VerticalAlignment="Top"
@@ -642,6 +647,7 @@
           <ToggleButton
             x:Name="ToggleFiltersButton"
             Grid.Column="0"
+            AutomationProperties.Name="Filters"
             Height="36"
             Margin="1,4"
             Padding="8,4"
@@ -691,6 +697,7 @@
             Height="36"
             Margin="0,0,1,0"
             x:FieldModifier="protected"
+            AutomationProperties.Name="{x:Bind MainToolbarButtonText.Text, Mode=OneWay}"
             BorderThickness="0"
             CornerRadius="4,0,0,4"
           >
@@ -715,6 +722,7 @@
             Height="36"
             Padding="4"
             x:FieldModifier="protected"
+            AutomationProperties.Name="More actions"
             BorderThickness="0"
             CornerRadius="0,4,4,0"
           >
@@ -728,6 +736,8 @@
           HorizontalAlignment="Left"
           x:FieldModifier="protected"
           DefaultLabelPosition="Right"
+          IsTabStop="False"
+          OverflowButtonVisibility="Collapsed"
         />
       </Grid>
     </Grid>
@@ -962,6 +972,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Package Name"
                     >
                       <RadioButton.Content>
                         <widgets:TranslatedTextBlock Text="Package Name" WrappingMode="Wrap" />
@@ -972,6 +983,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Package ID"
                     >
                       <RadioButton.Content>
                         <widgets:TranslatedTextBlock Text="Package ID" WrappingMode="Wrap" />
@@ -982,6 +994,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Both"
                       IsChecked="True"
                     >
                       <RadioButton.Content>
@@ -993,6 +1006,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Exact match"
                     >
                       <RadioButton.Content>
                         <widgets:TranslatedTextBlock Text="Exact match" WrappingMode="Wrap" />
@@ -1003,6 +1017,7 @@
                       Height="30"
                       Margin="0,-2,0,-2"
                       x:FieldModifier="protected"
+                      AutomationProperties.Name="Show similar packages"
                     >
                       <RadioButton.Content>
                         <widgets:TranslatedTextBlock
@@ -1040,12 +1055,12 @@
           CornerRadius="8"
         >
           <Grid.RowDefinitions>
-            <RowDefinition Height="37" />
+            <RowDefinition Height="42" />
             <RowDefinition Height="*" />
           </Grid.RowDefinitions>
           <Grid Grid.Row="0" Margin="4,2,4,5" ColumnSpacing="0">
             <Grid.RowDefinitions>
-              <RowDefinition Height="30" />
+              <RowDefinition Height="36" />
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="8" />
@@ -1066,6 +1081,8 @@
               Name="CheckboxHeader"
               Grid.Column="0"
               Grid.ColumnSpan="3"
+              AutomationProperties.AccessibilityView="Raw"
+              IsTabStop="False"
               Padding="0"
               HorizontalAlignment="Stretch"
               BorderThickness="0"
@@ -1205,6 +1222,8 @@
           x:Name="FiltersResizer"
           Width="12"
           Margin="-12,0,0,0"
+          AutomationProperties.AccessibilityView="Raw"
+          IsTabStop="False"
           Padding="0,0,0,0"
           HorizontalAlignment="Left"
           Binding="{x:Bind FilteringPanel.OpenPaneLength, Mode=TwoWay}"
@@ -1216,7 +1235,7 @@
           </Toolkit:PropertySizer.RenderTransform>
         </Toolkit:PropertySizer>
 
-        <!--  MEGA QUERY BLOCK  -->
+        <!--  SEARCH PROMPT  -->
         <Grid
           x:Name="MegaQueryBlockGrid"
           Grid.Row="1"
@@ -1237,36 +1256,19 @@
             <ColumnDefinition Width="64" />
             <ColumnDefinition Width="*" />
           </Grid.ColumnDefinitions>
-          <TextBox
-            x:Name="MegaQueryBlock"
+          <TextBlock
+            x:Name="SearchPromptText"
             Grid.Row="1"
             Grid.Column="1"
-            Padding="16,8,10,8"
-            x:FieldModifier="protected"
-            CornerRadius="8,0,0,8"
-            FontSize="24"
-            FontWeight="SemiBold"
+            Grid.ColumnSpan="2"
+            VerticalAlignment="Center"
+            FontFamily="Segoe UI Variable Display"
+            FontSize="30"
+            FontWeight="Bold"
+            Opacity="0.5"
+            TextAlignment="Center"
+            TextWrapping="Wrap"
           />
-          <Button
-            x:Name="MegaFindButton"
-            Grid.Row="1"
-            Grid.Column="2"
-            Width="64"
-            Height="64"
-            Padding="12"
-            x:FieldModifier="protected"
-            AutomationProperties.HelpText="Search"
-            CornerRadius="0,8,8,0"
-          >
-            <AnimatedIcon>
-              <AnimatedIcon.Source>
-                <animatedvisuals:AnimatedFindVisualSource />
-              </AnimatedIcon.Source>
-              <AnimatedIcon.FallbackIconSource>
-                <SymbolIconSource Symbol="Find" />
-              </AnimatedIcon.FallbackIconSource>
-            </AnimatedIcon>
-          </Button>
         </Grid>
       </Grid>
     </SplitView>

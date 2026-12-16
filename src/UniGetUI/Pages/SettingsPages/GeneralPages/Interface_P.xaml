@@ -34,13 +34,13 @@
         BorderThickness="1,0,1,1"
         CornerRadius="0,0,8,8"
         SettingName="StartupPage"
-        Text="UniGetUI startup page:"
+        Text="FluentUpdater startup page:"
       />
 
       <widgets:TranslatedTextBlock
         Margin="4,32,4,8"
         FontWeight="SemiBold"
-        Text="UniGetUI on the background and system tray"
+        Text="FluentUpdater on the background and system tray"
       />
 
       <widgets:CheckboxCard
@@ -48,14 +48,14 @@
         CornerRadius="8,8,0,0"
         SettingName="DisableSystemTray"
         StateChanged="DisableSystemTray_StateChanged"
-        Text="Close UniGetUI to the system tray"
+        Text="Close FluentUpdater to the system tray"
       />
       <widgets:ButtonCard
         BorderThickness="1,0,1,1"
         ButtonText="Open"
         Click="EditAutostartSettings_Click"
         CornerRadius="0,0,8,8"
-        Text="Manage WingetUI autostart behaviour from the Settings app"
+        Text="Manage FluentUpdater autostart behaviour from the Settings app"
       />
 
       <widgets:TranslatedTextBlock Margin="4,32,4,8" FontWeight="SemiBold" Text="Package lists" />

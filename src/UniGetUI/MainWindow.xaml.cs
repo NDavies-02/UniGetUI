@@ -49,13 +49,13 @@ namespace UniGetUI.Interface
                 {
                     restartButton.IsEnabled = true;
                     AdminWarningBanner.Severity = InfoBarSeverity.Error;
-                    AdminWarningBanner.Message = "There was a problem. Please try again.";
+                    AdminWarningBanner.Message = "There was a problem starting FluentUpdater with administrative privileges. Please try again.";
                 }
             };
             AdminWarningBanner.Title = "Limited functionality";
             AdminWarningBanner.Message =
-            "Many package management operations require UniGetUI to be elevated. " +
-            "Restart UniGetUI with administrator privileges to enable full functionality.";
+            "Many package management operations require FluentUpdater to be elevated. " +
+            "Restart FluentUpdater with administrator privileges to enable full functionality.";
             AdminWarningBanner.Severity = InfoBarSeverity.Warning;
             AdminWarningBanner.ActionButton = restartButton;
             AdminWarningBanner.IsClosable = true;
@@ -238,8 +238,9 @@ namespace UniGetUI.Interface
                 _currentSubtitle += " - ";
             _currentSubtitle += line;
             _currentSubtitlePxLength = _currentSubtitle.Length * 4;
-            Title = "UniGetUI " + _currentSubtitle;
-            TitleBar.Subtitle = subtitleCollapsed is true ? "" : _currentSubtitle;
+            string subtitle = _currentSubtitle.TrimStart();
+            Title = "FluentUpdater " + subtitle;
+            TitleBar.Subtitle = subtitleCollapsed is true ? "" : subtitle;
         }
 
         public void HandleNotificationActivation(AppNotificationActivatedEventArgs args)
@@ -443,7 +444,12 @@ namespace UniGetUI.Interface
                         Logger.ImportantInfo("Begin attempt to open the package bundle " + param);
                         NavigationPage.LoadBundleFromFile(param);
                     }
-                    else if (param.EndsWith("UniGetUI.exe") || param.EndsWith("UniGetUI.dll"))
+                    else if (
+                        param.EndsWith("FluentUpdater.exe")
+                        || param.EndsWith("FluentUpdater.dll")
+                        || param.EndsWith("UniGetUI.exe")
+                        || param.EndsWith("UniGetUI.dll")
+                    )
                     {
                         /* Skip */
                     }
@@ -452,7 +458,12 @@ namespace UniGetUI.Interface
                         Logger.Warn("Attempted to open the unrecognized file " + param);
                     }
                 }
-                else if (param.EndsWith("UniGetUI.exe") || param.EndsWith("UniGetUI.dll"))
+                else if (
+                    param.EndsWith("FluentUpdater.exe")
+                    || param.EndsWith("FluentUpdater.dll")
+                    || param.EndsWith("UniGetUI.exe")
+                    || param.EndsWith("UniGetUI.dll")
+                )
                 {
                     /* Skip */
                 }
@@ -1044,7 +1055,7 @@ namespace UniGetUI.Interface
             }
             else if (titleCollapsed is not false && TitleBar.ActualWidth > HIDE_TITLE_LIMIT)
             {
-                TitleBar.Title = "UniGetUI";
+                TitleBar.Title = "FluentUpdater";
                 GlobalSearchBox.Width = MAX_SEARCHBOX_W;
                 titleCollapsed = false;
             }
@@ -1062,7 +1073,7 @@ namespace UniGetUI.Interface
                 && TitleBar.ActualWidth > (HIDE_TITLE_LIMIT + _currentSubtitlePxLength)
             )
             {
-                TitleBar.Subtitle = _currentSubtitle;
+                TitleBar.Subtitle = _currentSubtitle.TrimStart();
                 GlobalSearchBox.Width = MAX_SEARCHBOX_W;
                 subtitleCollapsed = false;
             }

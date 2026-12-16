@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$Repository = 'Devolutions/UniGetUI',
+    [string]$Repository = 'NDavies-02/FluentUpdater',
     [string]$OutputPath
 )
 
