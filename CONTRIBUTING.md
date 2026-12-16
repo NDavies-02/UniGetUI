@@ -1,5 +1,4 @@
--------------------------------------------------------------
-This repository **respects** people, regardless of their race, gender, religion, height, or culture. Any user who posts offensive or disrespectful content regarding race, gender, religion, height, or culture (or any other disrespectful content) **will be immediately banned from this repository**. No exception will be made.
+This repository respects people, regardless of their background. Any user who posts offensive or disrespectful content will be **banned** from this repository. No exception will be made.
 
 -------------------------------------------------------------
 
