@@ -546,7 +546,6 @@ public static partial class DialogHelper
         {
             Window.TelemetryWarner.Visibility = Visibility.Collapsed;
             Window.TelemetryWarner.IsOpen = false;
-            _ = ShowTelemetryDialog();
             Settings.Set(Settings.K.ShownTelemetryBanner, true);
         };
 
