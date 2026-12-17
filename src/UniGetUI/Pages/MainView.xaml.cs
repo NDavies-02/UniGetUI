@@ -176,11 +176,6 @@ namespace UniGetUI.Interface
             MainApp.Operations._operationList.CollectionChanged += (_, _) =>
                 UpdateOperationsLayout();
 
-            if (!Settings.Get(Settings.K.ShownTelemetryBanner))
-            {
-                DialogHelper.ShowTelemetryBanner();
-            }
-
             if (!Settings.Get(Settings.K.CollapseNavMenuOnWideScreen))
             {
                 NavView.IsPaneOpen = true;

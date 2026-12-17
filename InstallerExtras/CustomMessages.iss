@@ -6,9 +6,9 @@ InstallType=Installation type
 ShCuts=Shortcuts
 PortInst=Perform a portable installation
 RegInst=Perform a regular installation
-RegStartMmenuIcon=Create a shortcut on the Start menu
+RegStartMmenuIcon=Create a shortcut in the Start menu
 RegDesktopIcon=Create a shortcut on the Desktop
-ChocoInstall=Install Chocolatey (for the current user only)
+ChocoInstall=Install Chocolatey (for the current user only). It is recommended to use the default installation directory if using this option.
 PackageBundleName=FluentUpdater package bundle
 
 ; Armenian
